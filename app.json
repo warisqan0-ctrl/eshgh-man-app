@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "healthy-yellow-bubblegum",
-    "slug": "snack-7a0a23df-2a22-4822-98c4-2496d11f106d",
+    "name": "عشق من",
+    "slug": "eshgh-man",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -19,6 +19,16 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "برای انتخاب عکس و نشر پست، اجازه دسترسی به گالری لازم است.",
+          "cameraPermission": "برای گرفتن عکس و نشر پست، اجازه دسترسی به کمره لازم است.",
+          "microphonePermission": false
+        }
+      ]
+    ]
   }
 }
