@@ -128,8 +128,8 @@ export default function App() {
 
   const addPost = () => {
     const value = draft.trim();
-    if (!value) {
-      Alert.alert('متن خالی است', 'لطفاً چیزی برای نشر بنویسید.');
+    if (!value && !selectedMedia) {
+      Alert.alert('پست خالی است', 'لطفاً متن، عکس یا فایلی برای نشر انتخاب کنید.');
       return;
     }
     const newPost = {
