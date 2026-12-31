@@ -1,4 +1,7 @@
 import React, { useMemo, useState } from 'react';
+import { Image } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import * as DocumentPicker from 'expo-document-picker';
 import {
   SafeAreaView,
   View,
@@ -62,6 +65,41 @@ export default function App() {
   const [posts, setPosts] = useState(initialPosts);
   const [draft, setDraft] = useState('');
   const [search, setSearch] = useState('');
+  const [selectedMedia, setSelectedMedia] = useState(null);
+
+  const chooseCamera = async () => {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert('اجازه کمره لازم است', 'برای گرفتن عکس، اجازه دسترسی به کمره را فعال کنید.');
+      return;
+    }
+    const result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
+    if (!result.canceled && result.assets?.[0]) {
+      const asset = result.assets[0];
+      setSelectedMedia({ uri: asset.uri, name: asset.fileName || 'camera-photo.jpg', type: 'image' });
+    }
+  };
+
+  const chooseGallery = async () => {
+    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!permission.granted) {
+      Alert.alert('اجازه گالری لازم است', 'برای انتخاب عکس، اجازه دسترسی به گالری را فعال کنید.');
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
+    if (!result.canceled && result.assets?.[0]) {
+      const asset = result.assets[0];
+      setSelectedMedia({ uri: asset.uri, name: asset.fileName || 'gallery-photo.jpg', type: 'image' });
+    }
+  };
+
+  const chooseFile = async () => {
+    const result = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true, multiple: false });
+    if (!result.canceled && result.assets?.[0]) {
+      const asset = result.assets[0];
+      setSelectedMedia({ uri: asset.uri, name: asset.name, type: 'file', mimeType: asset.mimeType });
+    }
+  };
 
   const filteredPosts = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -100,6 +138,7 @@ export default function App() {
       handle: '@myprofile',
       time: 'همین حالا',
       text: value,
+      media: selectedMedia,
       likes: 0,
       comments: 0,
       liked: false,
@@ -107,6 +146,7 @@ export default function App() {
     };
     setPosts((old) => [newPost, ...old]);
     setDraft('');
+    setSelectedMedia(null);
     setTab('خانه');
   };
 
@@ -125,6 +165,8 @@ export default function App() {
         <Text style={styles.more}>•••</Text>
       </View>
       <Text style={styles.postText}>{post.text}</Text>
+      {post.media?.type === 'image' && <Image source={{ uri: post.media.uri }} style={styles.postImage} resizeMode="cover" />}
+      {post.media?.type === 'file' && <Text style={styles.fileAttachment}>📎 {post.media.name}</Text>}
       <View style={styles.postActions}>
         <TouchableOpacity
           style={styles.action}
@@ -217,6 +259,17 @@ export default function App() {
         textAlign="right"
         textAlignVertical="top"
       />
+      <View style={styles.mediaTools}>
+        <TouchableOpacity style={styles.mediaButton} onPress={chooseCamera}><Text style={styles.mediaButtonText}>📷 کمره</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.mediaButton} onPress={chooseGallery}><Text style={styles.mediaButtonText}>🖼️ گالری</Text></TouchableOpacity>
+        <TouchableOpacity style={styles.mediaButton} onPress={chooseFile}><Text style={styles.mediaButtonText}>📎 فایل‌ها</Text></TouchableOpacity>
+      </View>
+      {selectedMedia && (
+        <View style={styles.selectedMedia}>
+          {selectedMedia.type === 'image' ? <Image source={{ uri: selectedMedia.uri }} style={styles.mediaPreview} resizeMode="cover" /> : <Text style={styles.fileAttachment}>📎 {selectedMedia.name}</Text>}
+          <TouchableOpacity onPress={() => setSelectedMedia(null)}><Text style={styles.removeMedia}>حذف پیوست ✕</Text></TouchableOpacity>
+        </View>
+      )}
       <TouchableOpacity style={styles.primaryButton} onPress={addPost}>
         <Text style={styles.primaryButtonText}>نشر پست</Text>
       </TouchableOpacity>
@@ -488,6 +541,58 @@ const styles = StyleSheet.create({
     color: '#33232C',
     marginTop: 15,
     marginBottom: 14,
+  },
+  mediaTools: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 7,
+    marginBottom: 12,
+  },
+  mediaButton: {
+    flex: 1,
+    backgroundColor: '#FFF0F7',
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+  },
+  mediaButtonText: {
+    color: '#B82F72',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  selectedMedia: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 10,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#F4E7EE',
+  },
+  mediaPreview: {
+    width: '100%',
+    height: 190,
+    borderRadius: 9,
+  },
+  postImage: {
+    width: '100%',
+    height: 220,
+    borderRadius: 11,
+    marginBottom: 12,
+    backgroundColor: '#FFF0F7',
+  },
+  fileAttachment: {
+    color: '#9C356B',
+    backgroundColor: '#FFF0F7',
+    padding: 12,
+    borderRadius: 9,
+    textAlign: 'right',
+    marginBottom: 10,
+  },
+  removeMedia: {
+    color: '#B83262',
+    fontSize: 12,
+    textAlign: 'right',
+    marginTop: 8,
   },
   primaryButton: {
     backgroundColor: '#D63384',
