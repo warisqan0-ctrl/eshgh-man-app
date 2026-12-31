@@ -11,6 +11,7 @@
       "bundleIdentifier": "com.warisqan.eshghman"
     },
     "android": {
+      "package": "com.warisqan.eshghman",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
