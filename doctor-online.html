@@ -72,6 +72,14 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 .card:hover{transform:translateY(-4px);transition:.25s;border-color:var(--cyan)}
 .creator{background:linear-gradient(135deg,#0e4a5e,#123524);border:1px solid var(--cyan);border-radius:26px;padding:30px;text-align:center}
 .wa{display:inline-block;background:#22c55e;color:#062b16;font-weight:bold;font-size:19px;padding:14px 32px;border-radius:999px;text-decoration:none;margin-top:14px}
+
+.panel{display:none}.panel.open{display:block;animation:fade .3s}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.acc{display:grid;gap:12px;max-width:760px;margin:auto}
+.acc button{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:18px;padding:18px 22px;font-size:19px;font-weight:bold;cursor:pointer;font-family:inherit;text-align:right}
+.acc button:hover,.acc button.on{border-color:var(--cyan);color:var(--cyan)}
+.banner{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding:6px 2px 18px;-webkit-overflow-scrolling:touch}
+.banner .ad{min-width:min(320px,85vw);scroll-snap-align:start;flex:0 0 auto}
+.tipsHint{text-align:center;color:var(--muted)}
 @media(max-width:560px){.hero h1{font-size:40px}}
 </style>
 </head>
@@ -95,19 +103,12 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <span class="badge">🟢 مشورهٔ آنلاین در سراسر افغانستان</span>
 <h1>داکتر آنلاین</h1>
 <p><b>همراه همیشگی سلامتی شما</b><br>مشوره آنلاین با داکتر، بررسی نسخه و نتیجهٔ معاینات، و دواخانه آنلاین — از خانهٔ خودتان، در هر ولایت افغانستان. دو مشورهٔ اول رایگان است.</p>
-<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱</a><br>
-<a class="btn2" href="https://wa.me/93744649908?text=سلام،%20از%20وب‌سایت%20داکتر%20آنلاین%20پیام%20می‌فرستم.">واتساپ ما</a>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۲</a><br>
+<button class="btn2" type="button" data-open="consult">💬 صحبت با داکتر</button><a class="btn2" href="https://wa.me/93744649908?text=سلام،%20از%20وب‌سایت%20داکتر%20آنلاین%20پیام%20می‌فرستم.">واتساپ ما</a>
 </div>
 <div class="wrap">
-<section><h2>خدمات ما</h2><div class="grid">
-<div class="card"><div class="ic">👩‍⚕️</div><h3>داکتر زن</h3><p>مشورهٔ آنلاین زنان با داکتر زن</p></div>
-<div class="card"><div class="ic">👨‍⚕️</div><h3>داکتر مرد</h3><p>مشورهٔ آنلاین مردان با داکتر مرد</p></div>
-<div class="card"><div class="ic">💊</div><h3>بررسی نسخه و معاینات</h3><p>عکس نسخه یا نتیجهٔ معاینات را بفرستید و رهنمایی بگیرید</p></div>
-<div class="card"><div class="ic">🏥</div><h3>دواخانه آنلاین</h3><p>دوا و تجهیزات طبی با درخواست مستقیم از فروشنده</p></div>
-<div class="card"><div class="ic">🎁</div><h3>دو مشورهٔ رایگان</h3><p>دو مشورهٔ اول برای هر کاربر رایگان است</p></div>
-<div class="card"><div class="ic">📎</div><h3>ارسال فایل</h3><p>عکس، صدا، ویدیو، Word و PDF در مشوره</p></div>
-</div></section>
-<section id="tips"><h2>💡 اطلاعیه‌های طبی</h2><div class="banner">
+
+<section id="tips"><h2>💡 اطلاعیه‌های طبی</h2><p class="tipsHint">⬅️ به راست و چپ بکشید ➡️</p><div class="banner">
 <div class="ad ad1"><div class="big">❄️🧣</div><h3>پیشگیری در زمستان</h3><p>در هوای سرد لباس گرم بپوشید، دست‌ها را بشویید و اتاق را هر روز کمی تهویه کنید تا از سرماخوردگی و آنفلوآنزا دور بمانید.</p></div>
 <div class="ad ad2"><div class="big">💊⚠️</div><h3>هشدار دوا</h3><p>دوا را بدون مشورهٔ داکتر نخورید؛ تاریخ انقضا را ببینید و آنتی‌بیوتیک را خودسرانه شروع نکنید.</p></div>
 <div class="ad ad3"><div class="big">❤️🩺</div><h3>فشار خون و شکر</h3><p>فشار خون و شکر را منظم بررسی کنید؛ سردرد شدید، درد سینه یا تنگی نفس یعنی فوراً به مرکز صحی بروید.</p></div>
@@ -115,28 +116,37 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <div class="ad ad2"><div class="big">☀️💧</div><h3>گرمای تابستان</h3><p>آب زیاد بنوشید، در آفتاب شدید کار نکنید و اطفال و سالمندان را از گرما دور نگه دارید.</p></div>
 <div class="ad ad3"><div class="big">🎁💬</div><h3>دو مشورهٔ رایگان</h3><p>همین حالا حساب بسازید؛ دو مشورهٔ اول با داکتر زن یا مرد کاملاً رایگان است.</p></div>
 </div></section>
-<section><h2>چگونه کار می‌کند؟</h2><div class="steps">
-<div class="step"><b>۱</b><h3>حساب بسازید</h3><p>با شماره تلفن یا ایمیل، در چند لحظه</p></div>
-<div class="step"><b>۲</b><h3>داکتر آنلاین را انتخاب کنید</h3><p>داکتر زن یا مرد که آنلاین است</p></div>
-<div class="step"><b>۳</b><h3>مشکل را بفرستید</h3><p>متن، عکس نسخه یا نتیجهٔ معاینات</p></div>
-<div class="step"><b>۴</b><h3>جواب بگیرید</h3><p>رهنمایی داکتر را در برنامه ببینید</p></div>
+
+<section id="menu"><h2>چه کمکی می‌خواهید؟</h2><p class="msg">روی هر گزینه بزنید؛ فورم همان بخش پایین باز می‌شود.</p><div class="acc">
+<button type="button" data-open="signup">👤 حساب من — ساخت حساب / ورود <span>⌄</span></button>
+<button type="button" data-open="consult">💬 صحبت با داکتر — مشوره‌دهی <span>⌄</span></button>
+<button type="button" data-open="doctors">🟢 داکتران آنلاین <span>⌄</span></button>
+<button type="button" data-open="pharmacy">💊 دواخانه آنلاین <span>⌄</span></button>
+<button type="button" data-open="doctorApply">📝 درخواست همکاری داکتران <span>⌄</span></button>
+<button type="button" data-open="clinic">🏥 نیاز به داکتر برای معاینه‌خانه <span>⌄</span></button>
+<button type="button" data-open="reviews">⭐ نظریات <span>⌄</span></button>
+<button type="button" data-open="about">ℹ️ دربارهٔ برنامه <span>⌄</span></button>
+<button type="button" data-open="legal">⚖️ شرایط و ضوابط و حریم خصوصی <span>⌄</span></button>
+<button type="button" data-open="deleteAccount">🗑️ حذف حساب من <span>⌄</span></button>
+<button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۲ <span>⌄</span></button>
+<button type="button" data-open="contact">📞 تماس با ما <span>⌄</span></button>
 </div></section>
-<section id="signup"><div class="dl"><h2>حساب بسازید 🌱</h2>
+<section id="signup" class="panel"><div class="dl"><h2>حساب بسازید 🌱</h2>
 <p>قبلاً حساب دارید؟ وارد شوید. ندارید؟ همین‌جا راجستر کنید؛ حساب شما در برنامه هم ثبت می‌شود.</p>
 <div class="tabs"><button id="tabSignup" class="on" type="button">راجستر</button><button id="tabLogin" type="button">ورود</button></div>
 <form id="authForm">
 <input id="fName" placeholder="نام مکمل">
 <input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
-<input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password">
+<input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password"><button class="btn2" id="eyeBtn" type="button">👁️ نمایش رمز</button>
 <button class="btn" id="authBtn" type="submit">ساخت حساب</button>
 <button class="btn2" id="forgotBtn" type="button">رمز را فراموش کرده‌ام</button>
 <div id="authMsg"></div><button class="btn2" id="logoutBtn" type="button" style="display:none">خروج از حساب</button>
 </form></div></section>
 
-<section id="doctors"><h2>داکتران آنلاین 🟢</h2>
+<section id="doctors" class="panel"><h2>داکتران آنلاین 🟢</h2>
 <p class="msg" id="docCounts">در حال بررسی…</p><div class="list" id="docList"></div></section>
 
-<section id="consult"><div class="dl"><h2>مشوره‌دهی آنلاین</h2>
+<section id="consult" class="panel"><div class="dl"><h2>مشوره‌دهی آنلاین</h2>
 <p>داکتر زن یا مرد را انتخاب کنید، نوع مشکل و خلاصه را بنویسید. دو مشورهٔ اول رایگان است؛ مشورهٔ سوم پولی است. در حالت اضطراری منتظر نمانید و فوراً به مرکز صحی مراجعه کنید.</p>
 <form id="consultForm" class="wide">
 <select id="cSection"><option value="women">👩‍⚕️ داکتر زن</option><option value="men">👨‍⚕️ داکتر مرد</option></select>
@@ -148,7 +158,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <h2 style="margin-top:30px">مشوره‌های من</h2><div class="list" id="myConsults"><p class="msg">برای دیدن مشوره‌ها وارد حساب شوید.</p></div>
 </div></section>
 
-<section id="pharmacy"><h2>دواخانه آنلاین 💊</h2><div class="list" id="pharmList"></div>
+<section id="pharmacy" class="panel"><h2>دواخانه آنلاین 💊</h2><div class="list" id="pharmList"></div>
 <div class="dl"><h2>ثبت آگهی دوا / تجهیزات</h2>
 <p>هزینهٔ نشر آگهی <b>۳۰ افغانی</b> است؛ پس از ثبت، مشخصات پرداخت فرستاده می‌شود و پس از تأیید مدیریت آگهی برای همه نشر می‌شود.</p>
 <form id="pharmForm" class="wide">
@@ -160,7 +170,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <label class="chk"><input type="checkbox" id="pConsent"> قبول دارم هزینهٔ نشر ۳۰ افغانی است و شمارهٔ واتساپم در آگهی نشرشده برای خریداران دیده می‌شود.</label>
 <button class="btn" type="submit">ثبت آگهی</button><div class="msg" id="pharmMsg"></div></form></div></section>
 
-<section id="doctorApply"><div class="dl"><h2>درخواست همکاری داکتران</h2>
+<section id="doctorApply" class="panel"><div class="dl"><h2>درخواست همکاری داکتران</h2>
 <p>داکتر زن به بخش زنان و داکتر مرد به بخش مردان جواب می‌دهد. تأیید نهایی پس از بررسی اسناد با مدیریت است.</p>
 <form id="docAppForm" class="wide">
 <input id="dName" placeholder="نام مکمل *"><select id="dSection"><option value="women">زن</option><option value="men">مرد</option></select>
@@ -168,7 +178,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <input id="dWork" placeholder="محل کار"><input id="dCity" placeholder="شهر"><input id="dPhone" placeholder="شمارهٔ تماس *">
 <button class="btn" type="submit">ارسال درخواست</button><div class="msg" id="docAppMsg"></div></form></div></section>
 
-<section id="clinic"><h2>نیاز به داکتر برای معاینه‌خانه</h2><div class="list" id="clinicList"></div>
+<section id="clinic" class="panel"><h2>نیاز به داکتر برای معاینه‌خانه</h2><div class="list" id="clinicList"></div>
 <div class="dl"><h2>ثبت درخواست معاینه‌خانه</h2>
 <form id="clinicForm" class="wide">
 <input id="clName" placeholder="نام معاینه‌خانه / مرکز *"><input id="clSpec" placeholder="تخصص مورد نیاز">
@@ -177,13 +187,13 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <label class="chk"><input type="checkbox" id="clConsent"> قبول دارم این درخواست و شمارهٔ تماس برای داکتران علاقه‌مند نشر شود.</label>
 <button class="btn" type="submit">ثبت درخواست</button><div class="msg" id="clinicMsg"></div></form></div></section>
 
-<section id="reviews"><h2>نظریات ⭐</h2><div class="list" id="reviewList"></div>
+<section id="reviews" class="panel"><h2>نظریات ⭐</h2><div class="list" id="reviewList"></div>
 <div class="dl"><h2>نظر شما</h2><form id="reviewForm" class="wide">
 <select id="rRating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
 <textarea id="rText" rows="3" placeholder="نظر خود را بنویسید…"></textarea>
 <button class="btn" type="submit">ثبت نظر</button><div class="msg" id="reviewMsg"></div></form></div></section>
 
-<section id="about"><h2>🩺 معلومات درباره برنامه</h2><div class="legal">
+<section id="about" class="panel"><h2>🩺 معلومات درباره برنامه</h2><div class="legal">
 <p><b>داکتر آنلاین — همراه همیشگی سلامتی شما</b></p>
 <h3>هدف ما چیست؟</h3><p>هدف ما ساده است: هر افغان، در هر ولایت، بدون رفتن به شفاخانه و بدون مصرف زیاد، از خانه‌اش با داکتر مشوره بگیرد.</p>
 <h3>حالا چه کار می‌کند؟</h3><p>✅ مشورهٔ آنلاین با داکتر زن و داکتر مرد<br>✅ بررسی نسخهٔ دوا و نتیجهٔ معاینات با عکس، صدا و فایل<br>✅ دو مشورهٔ اول کاملاً رایگان<br>✅ دواخانهٔ آنلاین؛ دوا و تجهیزات طبی با ارسال درب منزل<br>✅ داکتران می‌توانند درخواست همکاری بدهند و بعد از تأیید به مردم کمک کنند<br>✅ در همین وب‌سایت هم بدون نصب برنامه می‌توانید حساب بسازید و مشوره بگیرید</p>
@@ -191,7 +201,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <div class="creator"><h3>👨‍💻 سازندهٔ برنامه</h3><p>سازندهٔ این برنامه، <b>انجینر عبدالوارث محبی</b> است؛ این برنامه را با عشق به مردم افغانستان و برای رفع مشکلات طبی هموطنان عزیز ما توسعه داده است تا هر افغان در هر ولایت، از خانه‌اش به داکتر دسترسی داشته باشد. برای حمایت از سازنده و رفع مشکلات، در واتساپ پیام بفرستید.</p><a class="wa" href="https://wa.me/93744649908?text=سلام،%20برای%20حمایت%20از%20داکتر%20آنلاین%20پیام%20می‌فرستم.">💬 حمایت و تماس در واتساپ: 0744649908</a></div>
 <p style="margin-top:16px">صحت بهتر، زندگی بهتر 🌱<br>📱 واتساپ: <a href="https://wa.me/93744649908">0744649908</a> — ✉️ ایمیل: <a href="mailto:Warisqan0@gmail.com">Warisqan0@gmail.com</a></p>
 </div></section>
-<section id="legal"><h2>شرایط، حریم خصوصی و امنیت</h2><div class="legal">
+<section id="legal" class="panel"><h2>شرایط، حریم خصوصی و امنیت</h2><div class="legal">
 <h3 id="terms">⚖️ شرایط و ضوابط</h3><h3>🆘 هشدار طبی و اضطراری</h3><p>داکتر آنلاین برای آگاهی و راهنمایی صحی است و جایگزین معاینهٔ حضوری نمی‌شود. داکتران راهنمایی می‌کنند؛ تشخیص قطعی و تجویز نسخه بدون معاینهٔ حضوری داده نمی‌شود. در علایم شدید یا اضطراری منتظر مشورهٔ آنلاین نمانید و فوراً به نزدیک‌ترین مرکز صحی مجهز مراجعه کنید.</p>
 <h3 id="privacy">🛡️ خط مشی حریم خصوصی</h3><p>معلومات مشوره، عکس نسخه و نتیجهٔ معاینات خصوصی است، در مخزن خصوصی نگهداری می‌شود و فقط برای داکتر پاسخ‌دهنده و مدیریت قابل دیدن است؛ بدون اجازهٔ شما نشر یا به شخص ثالث فروخته نمی‌شود. از فرستادن معلومات غیرضروری اشخاص دیگر خودداری کنید.</p>
 <h3>رضایت و حساب کاربری</h3><p>با ساخت حساب و ارسال مشوره، آگهی یا درخواست، به نگهداری معلومات لازم برای ارائهٔ همان خدمت رضایت می‌دهید. رمز عبور خود را با کسی شریک نکنید؛ در موبایل مشترک پس از کار از حساب خارج شوید. برای اصلاح یا حذف معلومات خود با ایمیل Warisqan0@gmail.com تماس بگیرید.</p>
@@ -199,24 +209,24 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <h3>مسئولیت آگهی و درخواست‌ها</h3><p>فروشنده مسئول درستی آگهی، کیفیت دوا/تجهیزات و تحویل آن است؛ خریدار پیش از خرید از اصالت و تاریخ انقضای دوا مطمئن شود. درخواست همکاری داکتر پس از بررسی اسناد تأیید می‌شود و تا پیش از تأیید، کسی حق ندارد خود را داکتر تأییدشدهٔ این برنامه معرفی کند.</p>
 <h3>امنیت</h3><p>دسترسی به معلومات با قوانین سطح ردیف سرور (RLS) محدود است؛ هر کاربر فقط مشوره‌های خودش را می‌بیند. در وب‌سایت و برنامه فقط کلید عمومی (publishable) به کار می‌رود و کلید محرمانهٔ سرور در هیچ‌کدام نیست.</p>
 </div></section>
-<section id="deleteAccount"><div class="dl"><h2>🗑️ حذف حساب من</h2>
+<section id="deleteAccount" class="panel"><div class="dl"><h2>🗑️ حذف حساب من</h2>
 <p>در برنامهٔ داکتر آنلاین، از بخش «حساب من» گزینهٔ «حذف حساب من» را بزنید؛ هشدار را بخوانید، کلمهٔ «حذف» را بنویسید و تأیید کنید. حساب و معلومات شما (مشوره‌ها، درخواست‌ها، آگهی‌ها و نظریات) برای همیشه حذف می‌شود و برگشت ندارد؛ برای بازگشت باید از اول حساب تازه بسازید. اگر به برنامه دسترسی ندارید، از واتساپ پشتیبانی درخواست حذف بدهید.</p>
 <a class="wa" href="https://wa.me/93744649908?text=سلام،%20می‌خواهم%20حسابم%20در%20داکتر%20آنلاین%20حذف%20شود.">💬 درخواست حذف در واتساپ</a></div></section>
-<section><div class="dl"><h2>برنامه را دانلود کنید</h2>
+<section id="download" class="panel"><div class="dl"><h2>برنامه را دانلود کنید</h2>
 <p>نسخهٔ اندروید داکتر آنلاین آمادهٔ نصب است؛ فایل مستقیم از همین وب‌سایت دانلود می‌شود.</p>
-<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱</a>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۲</a>
 <div class="legal" style="text-align:right;margin-top:18px"><h3>🆕 تازه‌ترین بروزرسانی برنامه</h3>
 <p>نسخهٔ قابل دانلود فعلی: <b>۱.۳.۱</b> — نسخهٔ تازه‌تر ۱.۳.۹ آماده است و به‌محض ساخته‌شدن فایل نصب، همین‌جا قرار می‌گیرد.</p>
-<p>✅ مشوره‌دهی بهتر با داکتر زن و مرد و پاسخ داکتر آنلاین<br>✅ بخش داکتران تأییدشده و گروه انجمن داکتران<br>✅ نظریات، شرایط و ضوابط و خط مشی حریم خصوصی<br>✅ حذف حساب من با هشدار و تأیید<br>✅ چشم نمایش رمز و بازیابی رمز با ایمیل<br>✅ صفحهٔ خوش‌آمد تازه — By Waris Qani<br>✅ اصلاحات امنیتی و رفع خطای ارسال مشوره</p></div>
+<p>✅ مشوره‌دهی بهتر با داکتر زن و مرد و پاسخ داکتر آنلاین<br>✅ بخش داکتران تأییدشده و گروه انجمن داکتران<br>✅ نظریات، شرایط و ضوابط و خط مشی حریم خصوصی<br>✅ حذف حساب من با هشدار و تأیید<br>✅ چشم نمایش رمز و بازیابی رمز با ایمیل<br>✅ صفحهٔ خوش‌آمد تازه — By Waris Qani<br>✅ اصلاحات امنیتی و رفع خطای ارسال مشوره<br>✅ بخش بررسی مدیریت برای درخواست‌ها و افراد<br>✅ فراموشی رمز امن و آسان با صفحهٔ رمز تازه<br>✅ وب‌سایت و برنامه با یک حساب و یک سرور</p></div>
 <p style="color:var(--muted);margin-top:14px">نسخهٔ آیفون به‌زودی</p></div></section>
 <section><div class="sos"><b>🆘 حالت اضطراری:</b> در صورت علایم شدید، منتظر مشورهٔ آنلاین نمانید؛ فوراً به نزدیک‌ترین مرکز صحی مجهز مراجعه کنید.</div></section>
-<section style="text-align:center"><h2>تماس با ما</h2>
+<section id="contact" class="panel" style="text-align:center"><h2>تماس با ما</h2>
 <p>📱 واتساپ: <a href="https://wa.me/93744649908">0744649908</a><br>✉️ ایمیل: <a href="mailto:Warisqan0@gmail.com">Warisqan0@gmail.com</a></p></section>
 </div>
 <footer>داکتر آنلاین — صحت بهتر، زندگی بهتر 💙<br>By Waris Qani</footer>
 <script>
 // APK_URL: parent updates this link when a new APK is built.
-const APK_URL = "https://expo.dev/artifacts/eas/YeKGp0tp95en5nQMEzHtpZcsMmSuIS4zDMx2jbi8juY.apk"; // نسخهٔ ۱.۳.۱؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
+const APK_URL = "https://muse.ai/files/1487997027723134/1708801527444141/ef7g8wz1tfctasae00ciftxt/doctor-online-v1.3.12.apk"; // نسخهٔ ۱.۳.۱۲؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
 document.querySelectorAll('a[href="APK_URL_PLACEHOLDER"]').forEach(a=>a.href=APK_URL);
 </script>
 <script>
@@ -257,7 +267,7 @@ msg.textContent=mode==="signup"?"✅ حساب شما ساخته شد؛ حالا 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const token=()=>sessionStorage.getItem("do_token"), uid=()=>sessionStorage.getItem("do_uid");
 async function api(path,opts={}){const r=await fetch(SUPABASE_URL+path,{...opts,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+(token()||SUPABASE_KEY),"Content-Type":"application/json",...(opts.headers||{})}});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&(d.message||d.msg))||"خطا");return d;}
-function needLogin(el){if(token())return true;el.textContent="اول در بخش حساب وارد شوید یا راجستر کنید.";document.getElementById("signup").scrollIntoView({behavior:"smooth"});return false;}
+function needLogin(el){if(token())return true;el.textContent="اول در بخش حساب وارد شوید یا راجستر کنید.";openPanel("signup");return false;}
 function refreshAuth(){$("logoutBtn").style.display=token()?"":"none";loadMine();}
 $("logoutBtn").onclick=()=>{sessionStorage.removeItem("do_token");sessionStorage.removeItem("do_uid");$("authMsg").textContent="از حساب خارج شدید.";refreshAuth();};
 async function loadDoctors(){try{const d=await api("/rest/v1/doctors?select=*&is_active=eq.true&is_online=eq.true&is_sample=eq.false&order=created_at.desc");
@@ -321,6 +331,17 @@ document.getElementById("burger").onclick=()=>drawer.classList.add("open");
 document.getElementById("drawerClose").onclick=()=>drawer.classList.remove("open");
 document.getElementById("drawerShade").onclick=()=>drawer.classList.remove("open");
 drawer.querySelectorAll("a").forEach(a=>a.onclick=()=>drawer.classList.remove("open"));
+</script>
+<script>
+function openPanel(id){document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("open",x.id===id));
+document.querySelectorAll("[data-open]").forEach(b=>b.classList.toggle("on",b.dataset.open===id));
+const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.open);
+if(el&&el.classList.contains("open")){el.classList.remove("open");b.classList.remove("on");}else openPanel(b.dataset.open);});
+document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href").slice(1);
+const el=document.getElementById(id);if(el&&el.classList.contains("panel")){e.preventDefault();openPanel(id);}}));
+const eye=document.getElementById("eyeBtn");if(eye)eye.onclick=()=>{const f=document.getElementById("fPass");
+f.type=f.type==="password"?"text":"password";eye.textContent=f.type==="password"?"👁️ نمایش رمز":"🙈 پنهان‌کردن رمز";};
 </script>
 </body>
 </html>
