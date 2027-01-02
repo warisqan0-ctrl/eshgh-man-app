@@ -108,7 +108,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <span class="badge">🟢 مشورهٔ آنلاین در سراسر افغانستان</span>
 <h1>داکتر آنلاین</h1>
 <p><b>همراه همیشگی سلامتی شما</b><br>مشوره آنلاین با داکتر، بررسی نسخه و نتیجهٔ معاینات، و دواخانه آنلاین — از خانهٔ خودتان، در هر ولایت افغانستان. دو مشورهٔ اول رایگان است.</p>
-<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۳</a><br>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۴</a><br>
 <button class="btn2" type="button" data-open="consult">💬 صحبت با داکتر</button><a class="btn2" href="https://wa.me/93744649908?text=سلام،%20از%20وب‌سایت%20داکتر%20آنلاین%20پیام%20می‌فرستم.">واتساپ ما</a>
 </div>
 <div class="wrap">
@@ -133,7 +133,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <button type="button" data-open="about">ℹ️ دربارهٔ برنامه <span>⌄</span></button>
 <button type="button" data-open="legal">⚖️ شرایط و ضوابط و حریم خصوصی <span>⌄</span></button>
 <button type="button" data-open="deleteAccount">🗑️ حذف حساب من <span>⌄</span></button>
-<button type="button" data-open="notifications">🔔 اطلاعیه‌ها <span>⌄</span></button><button type="button" data-open="adminPanel" id="adminMenuBtn" style="display:none">🔍 بخش بررسی مدیریت <span>⌄</span></button><button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۳ <span>⌄</span></button>
+<button type="button" data-open="notifications">🔔 اطلاعیه‌ها <span>⌄</span></button><button type="button" data-open="doctorDash" id="doctorMenuBtn" style="display:none">👨‍⚕️ داشبورد داکتر <span>⌄</span></button><button type="button" data-open="adminPanel" id="adminMenuBtn" style="display:none">🔍 بخش بررسی مدیریت <span>⌄</span></button><button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۴ <span>⌄</span></button>
 <button type="button" data-open="contact">📞 تماس با ما <span>⌄</span></button>
 </div></section>
 <section id="signup" class="panel"><div class="dl"><h2>حساب بسازید 🌱</h2>
@@ -141,7 +141,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <div class="tabs"><button id="tabSignup" class="on" type="button">راجستر</button><button id="tabLogin" type="button">ورود</button></div>
 <form id="authForm">
 <input id="fName" placeholder="نام *"><input id="fLast" placeholder="تخلص *"><input id="fAge" type="number" min="1" max="120" placeholder="سن *"><select id="fGender"><option value="">جنسیت *</option><option value="female">زن</option><option value="male">مرد</option></select>
-<input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
+<input id="fUser" placeholder="@آیدی انگلیسی (مثلاً @ahmad_12)" autocapitalize="none"><input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
 <div class="passWrap"><input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password"><button id="eyeBtn" type="button" aria-label="نمایش رمز">👁️</button></div>
 <button class="btn" id="authBtn" type="submit">ساخت حساب</button>
 <button class="btn2" id="forgotBtn" type="button">رمز را فراموش کرده‌ام</button>
@@ -218,16 +218,18 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <p>در برنامهٔ داکتر آنلاین، از بخش «حساب من» گزینهٔ «حذف حساب من» را بزنید؛ هشدار را بخوانید، کلمهٔ «حذف» را بنویسید و تأیید کنید. حساب و معلومات شما (مشوره‌ها، درخواست‌ها، آگهی‌ها و نظریات) برای همیشه حذف می‌شود و برگشت ندارد؛ برای بازگشت باید از اول حساب تازه بسازید. اگر به برنامه دسترسی ندارید، از واتساپ پشتیبانی درخواست حذف بدهید.</p>
 <a class="wa" href="https://wa.me/93744649908?text=سلام،%20می‌خواهم%20حسابم%20در%20داکتر%20آنلاین%20حذف%20شود.">💬 درخواست حذف در واتساپ</a></div></section>
 <section id="notifications" class="panel"><h2>🔔 اطلاعیه‌ها</h2><div class="list" id="notifList"><p class="msg">اطلاعیه‌ای نیست.</p></div></section>
+<section id="doctorDash" class="panel"><div class="dl"><h2>👨‍⚕️ داشبورد داکتر</h2><p>داکتر فقط مشکلات بیماران و نظریات مردم را می‌بیند و به مشوره، معاینات و نسخه پاسخ می‌دهد؛ دیگر صلاحیت‌ها نزد مدیر است. همهٔ مشوره‌ها (زنانه، مردانه و یافتن داکتر) اینجا دیده می‌شود؛ هر داکتری که حل می‌تواند پاسخ بدهد. مشکل زنانه را بهتر است داکتر زن و مردانه را داکتر مرد پاسخ دهد.</p><div class="list" id="poolList"></div></div></section>
 <section id="adminPanel" class="panel"><div class="dl"><h2>🔍 بخش بررسی — مدیریت</h2>
 <p id="adminCounts">در حال شمارش…</p>
 <h3 style="color:var(--cyan);margin:18px 0 8px">📢 نشر اطلاعیه برای همهٔ کاربران</h3>
+<h3 style="color:var(--cyan);margin:18px 0 8px">💳 فیس مشوره و شمارهٔ پرداخت</h3><form id="feeForm" class="wide"><input id="feeAmt" type="number" placeholder="فیس مشوره بعد از مشورهٔ سوم (افغانی)"><input id="feeNum" placeholder="شمارهٔ مخصوص جمع‌آوری پول"><button class="btn" type="submit">ذخیرهٔ فیس و شماره</button><div class="msg" id="feeMsg"></div></form>
 <form id="annForm" class="wide"><input id="annTitle" placeholder="عنوان اطلاعیه *"><textarea id="annText" rows="3" placeholder="متن پیام برای همهٔ کاربران *"></textarea>
 <button class="btn" type="submit">نشر اطلاعیه</button><div class="msg" id="annMsg"></div></form></div></section>
 <section id="download" class="panel"><div class="dl"><h2>برنامه را دانلود کنید</h2>
 <p>نسخهٔ اندروید داکتر آنلاین آمادهٔ نصب است؛ فایل مستقیم از همین وب‌سایت دانلود می‌شود.</p>
-<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۳</a>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۴</a>
 <div class="legal" style="text-align:right;margin-top:18px"><h3>🆕 تازه‌ترین بروزرسانی برنامه</h3>
-<p>نسخهٔ قابل دانلود فعلی: <b>۱.۳.۱۳</b> — همین نسخه از دکمهٔ بالا دانلود و نصب می‌شود.</p>
+<p>نسخهٔ قابل دانلود فعلی: <b>۱.۳.۱۴</b> — همین نسخه از دکمهٔ بالا دانلود و نصب می‌شود.</p>
 <p>✅ مشوره‌دهی بهتر با داکتر زن و مرد و پاسخ داکتر آنلاین<br>✅ بخش داکتران تأییدشده و گروه انجمن داکتران<br>✅ نظریات، شرایط و ضوابط و خط مشی حریم خصوصی<br>✅ حذف حساب من با هشدار و تأیید<br>✅ چشم نمایش رمز و بازیابی رمز با ایمیل<br>✅ صفحهٔ خوش‌آمد تازه — By Waris Qani<br>✅ اصلاحات امنیتی و رفع خطای ارسال مشوره<br>✅ بخش بررسی مدیریت برای درخواست‌ها و افراد<br>✅ فراموشی رمز امن و آسان با صفحهٔ رمز تازه<br>✅ وب‌سایت و برنامه با یک حساب و یک سرور</p></div>
 <p style="color:var(--muted);margin-top:14px">نسخهٔ آیفون به‌زودی</p></div></section>
 <section><div class="sos"><b>🆘 حالت اضطراری:</b> در صورت علایم شدید، منتظر مشورهٔ آنلاین نمانید؛ فوراً به نزدیک‌ترین مرکز صحی مجهز مراجعه کنید.</div></section>
@@ -237,7 +239,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <footer>داکتر آنلاین — صحت بهتر، زندگی بهتر 💙<br>By Waris Qani</footer>
 <script>
 // APK_URL: parent updates this link when a new APK is built.
-const APK_URL = "https://muse.ai/files/1487997027723134/1199779212742837/uqs8bpp71gs6fl2684fxvzcp/doctor-online-v1.3.13.apk"; // نسخهٔ ۱.۳.۱۳؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
+const APK_URL = "https://muse.ai/files/1487997027723134/4571412839798367/j8zsxa7eyvj87r7py43funj1/doctor-online-v1.3.14.apk"; // نسخهٔ ۱.۳.۱۴؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
 document.querySelectorAll('a[href="APK_URL_PLACEHOLDER"]').forEach(a=>a.href=APK_URL);
 </script>
 <script>
@@ -264,20 +266,21 @@ try{const r=await fetch(SUPABASE_URL+"/auth/v1/recover",{method:"POST",headers:{
 msg.textContent=r.ok?"✅ لینک رمز تازه به ایمیل شما فرستاده شد. ایمیل را باز کنید و روی لینک بزنید؛ بخش اسپم را هم ببینید.":"لینک فرستاده نشد؛ ایمیل را درست بنویسید و دوباره کوشش کنید.";
 }catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
 $("authForm").onsubmit=async e=>{e.preventDefault();const msg=$("authMsg");msg.textContent="لطفاً صبر کنید…";
-const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim(),last=$("fLast").value.trim(),age=$("fAge").value,gender=$("fGender").value;
+const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim(),last=$("fLast").value.trim(),age=$("fAge").value,gender=$("fGender").value,uname=$("fUser").value.trim().replace(/^@/,"").toLowerCase();
 const isEmail=id.includes("@");const phone=isEmail?"":normalizePhone(id);
 const email=isEmail?id.toLowerCase():"phone."+phone+"@doctor-online.app";
 if(!isEmail&&phone.length<10){msg.textContent="شمارهٔ موبایل درست را وارد کنید، مثلاً 0744649908";return;}
 if(pass.length<6){msg.textContent="رمز عبور حداقل ۶ حرف باشد.";return;}
+if(mode==="signup"&&uname&&!/^[a-z0-9_]{3,20}$/.test(uname)){msg.textContent="آیدی باید انگلیسی باشد: حروف کوچک، عدد و _ (۳ تا ۲۰ حرف).";return;}
 if(mode==="signup"&&(!name||!last||!age||!gender)){msg.textContent="نام، تخلص، سن و جنسیت را کامل بنویسید.";return;}
 try{
 const url=SUPABASE_URL+(mode==="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password");
-const body=mode==="signup"?{email,password:pass,data:{full_name:name,last_name:last,age:Number(age),gender,phone}}:{email,password:pass};
+const body=mode==="signup"?{email,password:pass,data:{full_name:name,last_name:last,age:Number(age),gender,username:uname||null,phone}}:{email,password:pass};
 const r=await fetch(url,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
 const d=await r.json().catch(()=>({}));
 if(!r.ok){msg.textContent=/already|registered/i.test(d.msg||d.message||"")?"این حساب قبلاً ساخته شده است؛ وارد شوید.":/invalid/i.test(d.msg||d.message||d.error_description||"")?"شماره/ایمیل یا رمز درست نیست.":"خطا رخ داد؛ دوباره کوشش کنید.";return;}
 if(mode==="signup"&&d.id){const hdr={apikey:SUPABASE_KEY,Authorization:"Bearer "+(d.access_token||SUPABASE_KEY),"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates"};
-try{let rr=await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:hdr,body:JSON.stringify({id:d.id,full_name:name,last_name:last,age:Number(age),gender,phone:phone||null,role:"patient"})});
+try{let rr=await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:hdr,body:JSON.stringify({id:d.id,full_name:name,last_name:last,age:Number(age),gender,username:uname||null,phone:phone||null,role:"patient"})});
 if(!rr.ok)await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:hdr,body:JSON.stringify({id:d.id,full_name:name,last_name:last,phone:phone||null,role:"patient"})});}catch(_){}}
 const sess=d.access_token?d:(d.session||null);
 if(mode==="signup"&&isEmail){pendingEmail=email;document.getElementById("otpBox").style.display="grid";document.getElementById("otpBox").style.gap="12px";
@@ -312,8 +315,8 @@ if(!$("cMsg").value.trim()){m.textContent="مشکل یا پرسش خود را ب
 if(!$("cConsent").checked){m.textContent="لطفاً رضایت و هشدار طبی را تأیید کنید.";return;}
 m.textContent="در حال ارسال…";
 try{const mine=await api("/rest/v1/consultations?select=id&patient_id=eq."+uid());
-if(mine.length>=2){m.textContent="دو مشورهٔ رایگان تمام شد؛ مشورهٔ سوم پولی است. برای ادامه با واتساپ تماس بگیرید.";return;}
-const payload={patient_id:uid(),doctor_id:null,type:$("cType").value,message:($("cSection").value==="women"?"[بخش زنان] ":"[بخش مردان] ")+$("cMsg").value.trim(),status:"waiting",is_free:true,preferred_doctor_name:$("cPref").value.trim()||null};
+if(mine.length>=2){let fee="";try{const cfg=await api("/rest/v1/app_config?select=*&id=eq.1");const c=cfg&&cfg[0];if(c)fee=(c.consult_fee_afn?" فیس: "+c.consult_fee_afn+" افغانی.":"")+(" پول را به این شماره بفرستید: "+(c.payment_number||"0744649908"));}catch(_){} m.textContent="دو مشورهٔ رایگان تمام شد؛ مشورهٔ سوم پولی است."+fee+" رسید را در واتساپ پشتیبانی بفرستید.";return;}
+const payload={patient_id:uid(),doctor_id:null,type:$("cType").value,message:($("cSection").value==="women"?"[بخش زنانه] ":"[بخش مردانه] ")+$("cMsg").value.trim(),status:"waiting",is_free:true,preferred_doctor_name:$("cPref").value.trim()||null};
 try{await api("/rest/v1/consultations",{method:"POST",body:JSON.stringify(payload)});}
 catch(err){if(/preferred_doctor_name|column/i.test(err.message)){delete payload.preferred_doctor_name;await api("/rest/v1/consultations",{method:"POST",body:JSON.stringify(payload)});}else throw err;}
 $("cMsg").value="";m.textContent="✅ مشوره فرستاده شد؛ داکتر آنلاین پاسخ می‌دهد.";loadMine();
@@ -404,7 +407,22 @@ if(ACTION_PANELS.includes(b.dataset.open)&&!token()){pendingPanel=b.dataset.open
 document.getElementById("authMsg").textContent="⚠️ اول حساب بسازید یا وارد شوید؛ بعد از تأیید مستقیم به همان بخش می‌روید.";return;}
 if(orig)orig();};});
 const _refresh=refreshAuth;refreshAuth=function(){_refresh();loadNotifs();loadAdmin();};
-loadNotifs();loadAdmin();
+async function loadDoctorDash(){const btn=document.getElementById("doctorMenuBtn");if(!token()){btn.style.display="none";return;}
+try{const me=await api("/rest/v1/profiles?select=role&id=eq."+uid());const role=me&&me[0]&&me[0].role;
+if(role!=="doctor"&&!(await isAdminWeb())){btn.style.display="none";return;}btn.style.display="";
+const d=await api("/rest/v1/consultations?select=*&status=eq.waiting&order=created_at.desc&limit=50");
+const pool=d.filter(c=>!c.claimed_by||c.claimed_by===uid());
+document.getElementById("poolList").innerHTML=pool.length?pool.map(c=>`<div class="item"><b>${esc(typeFa[c.type]||c.type)}</b><p>${esc(c.message)}</p><textarea id="rep-${c.id}" rows="2" placeholder="جواب شما…"></textarea><button class="btn" onclick="claimReply('${c.id}')">✋ پاسخ می‌دهم و می‌فرستم</button></div>`).join(""):'<p class="msg">مشورهٔ در انتظاری نیست.</p>';
+}catch(_){btn.style.display="none";}}
+window.claimReply=async id=>{const t=document.getElementById("rep-"+id).value.trim();if(!t){alert("جواب را بنویسید.");return;}
+try{const r=await api("/rest/v1/consultations?id=eq."+id+"&claimed_by=is.null",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({claimed_by:uid(),doctor_reply:t,status:"answered",answered_at:new Date().toISOString()})});
+if(!r||!r.length){alert("این مشوره را داکتر دیگری پاسخ داده است.");}else alert("✅ جواب فرستاده شد.");loadDoctorDash();}catch(_){alert("فرستاده نشد؛ دوباره کوشش کنید.");}};
+document.getElementById("feeForm").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("feeMsg");
+if(!(await isAdminWeb())){m.textContent="فقط مدیریت می‌تواند فیس را تعیین کند.";return;}
+try{await api("/rest/v1/app_config?id=eq.1",{method:"PATCH",body:JSON.stringify({consult_fee_afn:document.getElementById("feeAmt").value?Number(document.getElementById("feeAmt").value):null,payment_number:document.getElementById("feeNum").value.trim()||null})});
+m.textContent="✅ فیس و شمارهٔ پرداخت ذخیره شد.";}catch(_){m.textContent="ذخیره نشد؛ ستون‌های فیس در سرور هنوز ساخته نشده‌اند.";}};
+const _r2=refreshAuth;refreshAuth=function(){_r2();loadDoctorDash();};
+loadNotifs();loadAdmin();loadDoctorDash();
 </script>
 </body>
 </html>
