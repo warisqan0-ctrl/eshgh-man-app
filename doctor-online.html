@@ -80,13 +80,18 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 .banner{display:flex;overflow-x:auto;gap:16px;scroll-snap-type:x mandatory;padding:6px 2px 18px;-webkit-overflow-scrolling:touch}
 .banner .ad{min-width:min(320px,85vw);scroll-snap-align:start;flex:0 0 auto}
 .tipsHint{text-align:center;color:var(--muted)}
+.passWrap{position:relative}.passWrap input{width:100%;padding-left:52px}
+#eyeBtn{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:24px;cursor:pointer}
+.bellBtn{position:relative;background:var(--card);border:1px solid var(--line);color:var(--text);font-size:24px;width:52px;height:52px;border-radius:16px;cursor:pointer}
+.bellBtn .badgeN{position:absolute;top:-6px;left:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:13px;padding:1px 8px;font-weight:bold}
+.notifItem{cursor:pointer}.notifItem:hover{border-color:var(--cyan)}
 @media(max-width:560px){.hero h1{font-size:40px}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="wrap">
 <div class="brand"><div class="logo">✚</div><div><b>داکتر آنلاین</b><small>Doctor Online</small></div></div>
-<button class="burger" id="burger" aria-label="منو">☰</button>
+<div style="display:flex;gap:10px"><button class="bellBtn" id="bellBtn" aria-label="اطلاعیه‌ها">🔔<span class="badgeN" id="bellBadge" style="display:none">0</span></button><button class="burger" id="burger" aria-label="منو">☰</button></div>
 </div></div>
 <div class="drawer" id="drawer"><div class="shade" id="drawerShade"></div><div class="panel">
 <button class="close" id="drawerClose">✕</button>
@@ -128,19 +133,19 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <button type="button" data-open="about">ℹ️ دربارهٔ برنامه <span>⌄</span></button>
 <button type="button" data-open="legal">⚖️ شرایط و ضوابط و حریم خصوصی <span>⌄</span></button>
 <button type="button" data-open="deleteAccount">🗑️ حذف حساب من <span>⌄</span></button>
-<button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۲ <span>⌄</span></button>
+<button type="button" data-open="notifications">🔔 اطلاعیه‌ها <span>⌄</span></button><button type="button" data-open="adminPanel" id="adminMenuBtn" style="display:none">🔍 بخش بررسی مدیریت <span>⌄</span></button><button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۲ <span>⌄</span></button>
 <button type="button" data-open="contact">📞 تماس با ما <span>⌄</span></button>
 </div></section>
 <section id="signup" class="panel"><div class="dl"><h2>حساب بسازید 🌱</h2>
 <p>قبلاً حساب دارید؟ وارد شوید. ندارید؟ همین‌جا راجستر کنید؛ حساب شما در برنامه هم ثبت می‌شود.</p>
 <div class="tabs"><button id="tabSignup" class="on" type="button">راجستر</button><button id="tabLogin" type="button">ورود</button></div>
 <form id="authForm">
-<input id="fName" placeholder="نام مکمل">
+<input id="fName" placeholder="نام *"><input id="fLast" placeholder="تخلص *"><input id="fAge" type="number" min="1" max="120" placeholder="سن *"><select id="fGender"><option value="">جنسیت *</option><option value="female">زن</option><option value="male">مرد</option></select>
 <input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
-<input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password"><button class="btn2" id="eyeBtn" type="button">👁️ نمایش رمز</button>
+<div class="passWrap"><input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password"><button id="eyeBtn" type="button" aria-label="نمایش رمز">👁️</button></div>
 <button class="btn" id="authBtn" type="submit">ساخت حساب</button>
 <button class="btn2" id="forgotBtn" type="button">رمز را فراموش کرده‌ام</button>
-<div id="authMsg"></div><button class="btn2" id="logoutBtn" type="button" style="display:none">خروج از حساب</button>
+<div id="authMsg"></div><div id="otpBox" style="display:none"><p>📧 کد امنیتی ۶ رقمی به ایمیل شما فرستاده شد؛ کد را اینجا بنویسید تا صفحه باز شود. اگر به‌جای کد لینک آمد، روی لینک ایمیل بزنید و بعد وارد شوید؛ اسپم را هم ببینید.</p><input id="otpCode" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی"><button class="btn" id="otpBtn" type="button">تأیید کد و ورود</button></div><button class="btn2" id="logoutBtn" type="button" style="display:none">خروج از حساب</button>
 </form></div></section>
 
 <section id="doctors" class="panel"><h2>داکتران آنلاین 🟢</h2>
@@ -212,6 +217,12 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <section id="deleteAccount" class="panel"><div class="dl"><h2>🗑️ حذف حساب من</h2>
 <p>در برنامهٔ داکتر آنلاین، از بخش «حساب من» گزینهٔ «حذف حساب من» را بزنید؛ هشدار را بخوانید، کلمهٔ «حذف» را بنویسید و تأیید کنید. حساب و معلومات شما (مشوره‌ها، درخواست‌ها، آگهی‌ها و نظریات) برای همیشه حذف می‌شود و برگشت ندارد؛ برای بازگشت باید از اول حساب تازه بسازید. اگر به برنامه دسترسی ندارید، از واتساپ پشتیبانی درخواست حذف بدهید.</p>
 <a class="wa" href="https://wa.me/93744649908?text=سلام،%20می‌خواهم%20حسابم%20در%20داکتر%20آنلاین%20حذف%20شود.">💬 درخواست حذف در واتساپ</a></div></section>
+<section id="notifications" class="panel"><h2>🔔 اطلاعیه‌ها</h2><div class="list" id="notifList"><p class="msg">اطلاعیه‌ای نیست.</p></div></section>
+<section id="adminPanel" class="panel"><div class="dl"><h2>🔍 بخش بررسی — مدیریت</h2>
+<p id="adminCounts">در حال شمارش…</p>
+<h3 style="color:var(--cyan);margin:18px 0 8px">📢 نشر اطلاعیه برای همهٔ کاربران</h3>
+<form id="annForm" class="wide"><input id="annTitle" placeholder="عنوان اطلاعیه *"><textarea id="annText" rows="3" placeholder="متن پیام برای همهٔ کاربران *"></textarea>
+<button class="btn" type="submit">نشر اطلاعیه</button><div class="msg" id="annMsg"></div></form></div></section>
 <section id="download" class="panel"><div class="dl"><h2>برنامه را دانلود کنید</h2>
 <p>نسخهٔ اندروید داکتر آنلاین آمادهٔ نصب است؛ فایل مستقیم از همین وب‌سایت دانلود می‌شود.</p>
 <a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۲</a>
@@ -232,9 +243,18 @@ document.querySelectorAll('a[href="APK_URL_PLACEHOLDER"]').forEach(a=>a.href=APK
 <script>
 const SUPABASE_URL="https://yasbmdxtdbafcblcagav.supabase.co";
 const SUPABASE_KEY="sb_publishable_KYrrXrLn3Y5H8B799YgrfA_e5rmzO5X";
-let mode="signup";
+let mode="signup",pendingEmail="",pendingPanel="";
 const $=id=>document.getElementById(id);
-function setMode(m){mode=m;$("tabSignup").classList.toggle("on",m==="signup");$("tabLogin").classList.toggle("on",m==="login");$("fName").style.display=m==="signup"?"":"none";$("authBtn").textContent=m==="signup"?"ساخت حساب":"ورود";}
+function setMode(m){mode=m;$("tabSignup").classList.toggle("on",m==="signup");$("tabLogin").classList.toggle("on",m==="login");["fName","fLast","fAge","fGender"].forEach(i=>$(i).style.display=m==="signup"?"":"none");$("authBtn").textContent=m==="signup"?"ساخت حساب":"ورود";}
+function afterLogin(){if(pendingPanel){const t=pendingPanel;pendingPanel="";if(window.openPanel)openPanel(t);}}
+document.getElementById("otpBtn").onclick=async()=>{const msg=document.getElementById("authMsg"),code=document.getElementById("otpCode").value.trim();
+if(code.length!==6){msg.textContent="کد ۶ رقمی را کامل بنویسید.";return;}msg.textContent="در حال بررسی کد…";
+try{const r=await fetch(SUPABASE_URL+"/auth/v1/verify",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({type:"email",email:pendingEmail,token:code})});
+const d=await r.json().catch(()=>({}));
+if(r.ok&&d.access_token){sessionStorage.setItem("do_token",d.access_token);sessionStorage.setItem("do_uid",(d.user&&d.user.id)||"");sessionStorage.setItem("do_id",pendingEmail);
+document.getElementById("otpBox").style.display="none";msg.textContent="✅ کد تأیید شد؛ خوش آمدید!";refreshAuth();afterLogin();}
+else msg.textContent="کد درست نیست یا وقت آن تمام شده؛ اگر لینک ایمیل آمد روی آن بزنید و وارد شوید.";
+}catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
 $("tabSignup").onclick=()=>setMode("signup");$("tabLogin").onclick=()=>setMode("login");
 function normalizePhone(v){let d=String(v||"").replace(/[^0-9]/g,"");if(d.startsWith("0093"))d=d.slice(2);if(d.startsWith("0"))d="93"+d.slice(1);return d;}
 $("forgotBtn").onclick=async()=>{const msg=$("authMsg"),id=$("fId").value.trim();
@@ -244,21 +264,27 @@ try{const r=await fetch(SUPABASE_URL+"/auth/v1/recover",{method:"POST",headers:{
 msg.textContent=r.ok?"✅ لینک رمز تازه به ایمیل شما فرستاده شد. ایمیل را باز کنید و روی لینک بزنید؛ بخش اسپم را هم ببینید.":"لینک فرستاده نشد؛ ایمیل را درست بنویسید و دوباره کوشش کنید.";
 }catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
 $("authForm").onsubmit=async e=>{e.preventDefault();const msg=$("authMsg");msg.textContent="لطفاً صبر کنید…";
-const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim();
+const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim(),last=$("fLast").value.trim(),age=$("fAge").value,gender=$("fGender").value;
 const isEmail=id.includes("@");const phone=isEmail?"":normalizePhone(id);
 const email=isEmail?id.toLowerCase():"phone."+phone+"@doctor-online.app";
 if(!isEmail&&phone.length<10){msg.textContent="شمارهٔ موبایل درست را وارد کنید، مثلاً 0744649908";return;}
 if(pass.length<6){msg.textContent="رمز عبور حداقل ۶ حرف باشد.";return;}
-if(mode==="signup"&&!name){msg.textContent="نام مکمل خود را بنویسید.";return;}
+if(mode==="signup"&&(!name||!last||!age||!gender)){msg.textContent="نام، تخلص، سن و جنسیت را کامل بنویسید.";return;}
 try{
 const url=SUPABASE_URL+(mode==="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password");
-const body=mode==="signup"?{email,password:pass,data:{full_name:name,phone}}:{email,password:pass};
+const body=mode==="signup"?{email,password:pass,data:{full_name:name,last_name:last,age:Number(age),gender,phone}}:{email,password:pass};
 const r=await fetch(url,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
 const d=await r.json().catch(()=>({}));
 if(!r.ok){msg.textContent=/already|registered/i.test(d.msg||d.message||"")?"این حساب قبلاً ساخته شده است؛ وارد شوید.":/invalid/i.test(d.msg||d.message||d.error_description||"")?"شماره/ایمیل یا رمز درست نیست.":"خطا رخ داد؛ دوباره کوشش کنید.";return;}
-if(mode==="signup"&&d.id){try{await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+(d.access_token||SUPABASE_KEY),"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates"},body:JSON.stringify({id:d.id,full_name:name,phone:phone||null,role:"patient"})});}catch(_){}}
-const sess=d.access_token?d:(d.session||null);if(sess&&sess.access_token){sessionStorage.setItem("do_token",sess.access_token);sessionStorage.setItem("do_uid",(sess.user&&sess.user.id)||d.id||"");refreshAuth();}
-msg.textContent=mode==="signup"?"✅ حساب شما ساخته شد؛ حالا برنامه را دانلود و وارد شوید":"✅ خوش آمدید! حالا برنامه را دانلود و با همین حساب وارد شوید";
+if(mode==="signup"&&d.id){const hdr={apikey:SUPABASE_KEY,Authorization:"Bearer "+(d.access_token||SUPABASE_KEY),"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates"};
+try{let rr=await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:hdr,body:JSON.stringify({id:d.id,full_name:name,last_name:last,age:Number(age),gender,phone:phone||null,role:"patient"})});
+if(!rr.ok)await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:hdr,body:JSON.stringify({id:d.id,full_name:name,last_name:last,phone:phone||null,role:"patient"})});}catch(_){}}
+const sess=d.access_token?d:(d.session||null);
+if(mode==="signup"&&isEmail){pendingEmail=email;document.getElementById("otpBox").style.display="grid";document.getElementById("otpBox").style.gap="12px";
+try{await fetch(SUPABASE_URL+"/auth/v1/otp",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:false})});}catch(_){}
+msg.textContent="حساب ساخته شد؛ کد امنیتی ایمیل را وارد کنید تا وارد شوید.";return;}
+if(sess&&sess.access_token){sessionStorage.setItem("do_token",sess.access_token);sessionStorage.setItem("do_uid",(sess.user&&sess.user.id)||d.id||"");sessionStorage.setItem("do_id",email);refreshAuth();afterLogin();}
+msg.textContent=mode==="signup"?"✅ حساب شما ساخته شد؛ خوش آمدید!":"✅ خوش آمدید!";
 }catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
 </script>
 
@@ -267,7 +293,7 @@ msg.textContent=mode==="signup"?"✅ حساب شما ساخته شد؛ حالا 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const token=()=>sessionStorage.getItem("do_token"), uid=()=>sessionStorage.getItem("do_uid");
 async function api(path,opts={}){const r=await fetch(SUPABASE_URL+path,{...opts,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+(token()||SUPABASE_KEY),"Content-Type":"application/json",...(opts.headers||{})}});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&(d.message||d.msg))||"خطا");return d;}
-function needLogin(el){if(token())return true;el.textContent="اول در بخش حساب وارد شوید یا راجستر کنید.";openPanel("signup");return false;}
+function needLogin(el){if(token())return true;el.textContent="⚠️ اول حساب بسازید یا وارد شوید؛ بعد از تأیید از خدمات استفاده کنید.";openPanel("signup");return false;}
 function refreshAuth(){$("logoutBtn").style.display=token()?"":"none";loadMine();}
 $("logoutBtn").onclick=()=>{sessionStorage.removeItem("do_token");sessionStorage.removeItem("do_uid");$("authMsg").textContent="از حساب خارج شدید.";refreshAuth();};
 async function loadDoctors(){try{const d=await api("/rest/v1/doctors?select=*&is_active=eq.true&is_online=eq.true&is_sample=eq.false&order=created_at.desc");
@@ -341,7 +367,44 @@ if(el&&el.classList.contains("open")){el.classList.remove("open");b.classList.re
 document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const id=a.getAttribute("href").slice(1);
 const el=document.getElementById(id);if(el&&el.classList.contains("panel")){e.preventDefault();openPanel(id);}}));
 const eye=document.getElementById("eyeBtn");if(eye)eye.onclick=()=>{const f=document.getElementById("fPass");
-f.type=f.type==="password"?"text":"password";eye.textContent=f.type==="password"?"👁️ نمایش رمز":"🙈 پنهان‌کردن رمز";};
+f.type=f.type==="password"?"text":"password";eye.textContent=f.type==="password"?"👁️":"🙈";};
+</script>
+<script>
+// Bell notifications, admin counts/announcements, login guard
+const ADMIN_HASHES=["6ab55daf055b53f85f0f3d2ecea8b86ef46925d4916eea91b32d0815bd0383db","ef8f0c3fb647e9d488926d66a2bf60ed116de59596af0b8534e53a72ca8a5c57","e27bfe6df2f0543f077567c3a9075dfd5061c25ae133a6a04422c90c17f74695"];
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function isAdminWeb(){const id=(sessionStorage.getItem("do_id")||"").toLowerCase();if(!id||!token())return false;
+const cands=[id];const m=id.match(/^phone\.(\d+)@/);if(m){cands.push(m[1]);cands.push("0"+m[1].slice(2));}
+for(const c of cands){if(ADMIN_HASHES.includes(await sha(c)))return true;}return false;}
+async function loadNotifs(){const list=document.getElementById("notifList"),badge=document.getElementById("bellBadge");let items=[];
+try{const a=await api("/rest/v1/announcements?select=*&order=created_at.desc&limit=30");
+items=items.concat(a.map(x=>({t:"📢 "+(x.title||"اطلاعیه"),p:x.text||"",go:"notifications"})));}catch(_){}
+if(token()){try{const c=await api("/rest/v1/consultations?select=*&patient_id=eq."+uid()+"&status=eq.answered&order=created_at.desc&limit=20");
+items=items.concat(c.map(x=>({t:"💬 جواب داکتر رسید",p:x.doctor_reply||"",go:"consult"})));}catch(_){}}
+badge.style.display=items.length?"":"none";badge.textContent=items.length;
+list.innerHTML=items.length?items.map((x,i)=>`<div class="item notifItem" data-go="${x.go}"><b>${esc(x.t)}</b><p>${esc(x.p)}</p></div>`).join(""):'<p class="msg">اطلاعیه‌ای نیست.</p>';
+list.querySelectorAll(".notifItem").forEach(el=>el.onclick=()=>openPanel(el.dataset.go));}
+document.getElementById("bellBtn").onclick=()=>{openPanel("notifications");loadNotifs();};
+async function loadAdmin(){const btn=document.getElementById("adminMenuBtn");if(!(await isAdminWeb())){btn.style.display="none";return;}
+btn.style.display="";
+try{const d=await api("/rest/v1/profiles?select=gender,role");
+const f=d.filter(x=>x.gender==="female").length,m=d.filter(x=>x.gender==="male").length;
+document.getElementById("adminCounts").innerHTML=`👥 کاربران: <b>${d.length}</b> | 👩 زن: <b>${f}</b> | 👨 مرد: <b>${m}</b>`;
+}catch(_){document.getElementById("adminCounts").textContent="شمارش کاربران فعلاً ممکن نشد؛ نقش مدیریت سرور را بررسی کنید.";}}
+document.getElementById("annForm").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("annMsg");
+if(!(await isAdminWeb())){m.textContent="فقط مدیریت می‌تواند اطلاعیه نشر کند.";return;}
+if(!document.getElementById("annTitle").value.trim()||!document.getElementById("annText").value.trim()){m.textContent="عنوان و متن لازم است.";return;}
+try{await api("/rest/v1/announcements",{method:"POST",body:JSON.stringify({title:document.getElementById("annTitle").value.trim(),text:document.getElementById("annText").value.trim(),created_by:uid()})});
+m.textContent="✅ اطلاعیه برای همهٔ کاربران نشر شد و در بخش 🔔 دیده می‌شود.";e.target.reset();loadNotifs();
+}catch(_){m.textContent="نشر نشد؛ جدول اطلاعیه‌ها در سرور هنوز ساخته نشده است.";}};
+// login guard for action panels
+const ACTION_PANELS=["consult","pharmacy","doctorApply","clinic","reviews"];
+document.querySelectorAll("[data-open]").forEach(b=>{const orig=b.onclick;b.onclick=()=>{
+if(ACTION_PANELS.includes(b.dataset.open)&&!token()){pendingPanel=b.dataset.open;openPanel("signup");
+document.getElementById("authMsg").textContent="⚠️ اول حساب بسازید یا وارد شوید؛ بعد از تأیید مستقیم به همان بخش می‌روید.";return;}
+if(orig)orig();};});
+const _refresh=refreshAuth;refreshAuth=function(){_refresh();loadNotifs();loadAdmin();};
+loadNotifs();loadAdmin();
 </script>
 </body>
 </html>
