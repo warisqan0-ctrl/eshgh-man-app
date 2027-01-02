@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داکتر آنلاین | Doctor Online — همراه همیشگی سلامتی شما</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://yasbmdxtdbafcblcagav.supabase.co; img-src data:; base-uri 'none'; form-action 'self'">
+<meta name="description" content="مشوره آنلاین با داکتر زن و مرد، بررسی نسخه و نتیجه معاینات، دواخانه آنلاین. دو مشوره اول رایگان.">
+<style>
+:root{--bg:#1B1E23;--card:#23272F;--cyan:#22D3EE;--blue:#38BDF8;--text:#E8EEF4;--muted:#9FB0BE;--line:#2E343E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{padding:18px 0;display:flex;align-items:center;gap:14px}
+.logo{width:58px;height:58px;border:3px solid var(--cyan);border-radius:50%;display:grid;place-items:center;font-size:34px;color:var(--cyan);font-weight:bold}
+header b{font-size:24px;color:var(--cyan)} header small{display:block;color:var(--muted)}
+.hero{text-align:center;padding:56px 20px 40px;background:radial-gradient(600px 300px at 50% 0,#12303a,transparent)}
+.hero h1{font-size:44px;color:var(--cyan)} .hero p{color:var(--muted);font-size:19px;max-width:640px;margin:14px auto}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--cyan),var(--blue));color:#06222b;font-weight:bold;font-size:20px;padding:16px 38px;border-radius:999px;text-decoration:none;margin-top:18px;box-shadow:0 8px 30px #22d3ee44}
+.btn2{display:inline-block;border:2px solid var(--cyan);color:var(--cyan);padding:13px 30px;border-radius:999px;text-decoration:none;margin:18px 8px 0;font-weight:bold}
+section{padding:36px 0} h2{text-align:center;color:var(--cyan);font-size:30px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.card .ic{font-size:42px}.card h3{margin:8px 0}.card p{color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;text-align:center}
+.step{background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.step b{display:grid;place-items:center;width:46px;height:46px;margin:auto;border-radius:50%;background:var(--cyan);color:#06222b;font-size:22px}
+.dl{text-align:center;background:var(--card);border:1px solid var(--cyan);border-radius:26px;padding:40px 20px}
+.sos{background:#3a1d22;border:1px solid #f87171;border-radius:20px;padding:20px;text-align:center;color:#fecaca}
+footer{text-align:center;color:var(--muted);padding:34px 20px;border-top:1px solid var(--line)}
+a{color:var(--cyan)}
+form{max-width:440px;margin:auto;display:grid;gap:12px}
+input{background:#1B1E23;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:17px;font-family:inherit;text-align:right}
+button.btn{border:none;cursor:pointer;font-family:inherit}
+#authMsg{min-height:28px;color:var(--cyan);font-weight:bold}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.tabs button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 28px;font-size:17px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:var(--cyan);color:#06222b;font-weight:bold}
+textarea,select{background:#1B1E23;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:17px;font-family:inherit;text-align:right;width:100%}
+label{color:var(--muted);font-size:15px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:15px}
+.chk input{width:auto;margin-top:8px}
+.list{display:grid;gap:14px;max-width:760px;margin:18px auto}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:right}
+.item b{color:var(--cyan)} .item p{color:var(--muted)} .msg{min-height:28px;color:var(--cyan);font-weight:bold;text-align:center}
+.wide{max-width:640px} .legal{max-width:820px;margin:auto;color:var(--muted);text-align:right}
+.legal h3{color:var(--cyan);margin:18px 0 6px} nav{text-align:center;padding:10px} nav a{margin:0 8px;text-decoration:none;font-weight:bold}
+
+/* --- modern overhaul --- */
+:root{--card2:#272D38;--green:#34D399}
+body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%),radial-gradient(700px 400px at 10% 10%,#123524 0,transparent 55%),var(--bg)}
+.topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:#1B1E23cc;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:12px}.brand b{font-size:22px;color:var(--cyan)}.brand small{display:block;color:var(--muted);line-height:1.2}
+.burger{background:var(--card);border:1px solid var(--line);color:var(--text);font-size:26px;width:52px;height:52px;border-radius:16px;cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:60;display:none}.drawer.open{display:block}
+.drawer .shade{position:absolute;inset:0;background:#000a}
+.drawer .panel{position:absolute;top:0;right:0;height:100%;width:min(330px,88vw);background:#20242D;border-left:1px solid var(--line);padding:22px;overflow:auto;box-shadow:-20px 0 60px #0009}
+.drawer h3{color:var(--cyan);margin:16px 0 8px}
+.drawer a{display:block;color:var(--text);text-decoration:none;padding:13px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin:8px 0;font-weight:bold}
+.drawer a:hover{border-color:var(--cyan)}
+.drawer .close{float:left;background:none;border:none;color:var(--text);font-size:28px;cursor:pointer}
+.hero{padding:64px 20px 46px}
+.hero .badge{display:inline-block;background:#0f2e3a;border:1px solid var(--cyan);color:var(--cyan);border-radius:999px;padding:6px 18px;font-weight:bold}
+.hero h1{font-size:56px;background:linear-gradient(90deg,#22D3EE,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+.banner{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.ad{border-radius:26px;padding:28px;min-height:190px;position:relative;overflow:hidden;border:1px solid var(--line);text-align:right}
+.ad .big{font-size:58px}.ad h3{font-size:24px;margin:8px 0}.ad p{color:#d7e6ee}
+.ad1{background:linear-gradient(135deg,#0e4a5e,#123524)}.ad2{background:linear-gradient(135deg,#3a2a12,#4a1d2e)}.ad3{background:linear-gradient(135deg,#1d2b5e,#0e4a5e)}
+.card,.item,.step{box-shadow:0 14px 34px #0006}
+.card:hover{transform:translateY(-4px);transition:.25s;border-color:var(--cyan)}
+.creator{background:linear-gradient(135deg,#0e4a5e,#123524);border:1px solid var(--cyan);border-radius:26px;padding:30px;text-align:center}
+.wa{display:inline-block;background:#22c55e;color:#062b16;font-weight:bold;font-size:19px;padding:14px 32px;border-radius:999px;text-decoration:none;margin-top:14px}
+@media(max-width:560px){.hero h1{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+<div class="brand"><div class="logo">✚</div><div><b>داکتر آنلاین</b><small>Doctor Online</small></div></div>
+<button class="burger" id="burger" aria-label="منو">☰</button>
+</div></div>
+<div class="drawer" id="drawer"><div class="shade" id="drawerShade"></div><div class="panel">
+<button class="close" id="drawerClose">✕</button>
+<h3>👤 حساب من</h3>
+<a href="#signup">🌱 ساخت حساب / ورود</a><a href="#consult">💬 مشوره‌های من</a><a href="#reviews">⭐ نظریات</a>
+<h3>🩺 خدمات</h3>
+<a href="#doctors">🟢 داکتران آنلاین</a><a href="#consult">👩‍⚕️ مشوره‌دهی</a><a href="#pharmacy">💊 دواخانه آنلاین</a><a href="#doctorApply">📝 درخواست همکاری داکتران</a><a href="#clinic">🏥 نیاز به داکتر برای معاینه‌خانه</a>
+<h3>ℹ️ معلومات</h3>
+<a href="#tips">💡 اطلاعیه‌های طبی</a><a href="#about">🩺 درباره برنامه</a><a href="#terms">⚖️ شرایط و ضوابط</a><a href="#privacy">🛡️ خط مشی حریم خصوصی</a><a href="#deleteAccount">🗑️ حذف حساب من</a>
+<a href="https://wa.me/93744649908">💬 واتساپ پشتیبانی</a>
+<p style="color:var(--muted);text-align:center;margin-top:18px">By Waris Qani</p>
+</div></div>
+<div class="hero">
+<span class="badge">🟢 مشورهٔ آنلاین در سراسر افغانستان</span>
+<h1>داکتر آنلاین</h1>
+<p><b>همراه همیشگی سلامتی شما</b><br>مشوره آنلاین با داکتر، بررسی نسخه و نتیجهٔ معاینات، و دواخانه آنلاین — از خانهٔ خودتان، در هر ولایت افغانستان. دو مشورهٔ اول رایگان است.</p>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱</a><br>
+<a class="btn2" href="https://wa.me/93744649908?text=سلام،%20از%20وب‌سایت%20داکتر%20آنلاین%20پیام%20می‌فرستم.">واتساپ ما</a>
+</div>
+<div class="wrap">
+<section><h2>خدمات ما</h2><div class="grid">
+<div class="card"><div class="ic">👩‍⚕️</div><h3>داکتر زن</h3><p>مشورهٔ آنلاین زنان با داکتر زن</p></div>
+<div class="card"><div class="ic">👨‍⚕️</div><h3>داکتر مرد</h3><p>مشورهٔ آنلاین مردان با داکتر مرد</p></div>
+<div class="card"><div class="ic">💊</div><h3>بررسی نسخه و معاینات</h3><p>عکس نسخه یا نتیجهٔ معاینات را بفرستید و رهنمایی بگیرید</p></div>
+<div class="card"><div class="ic">🏥</div><h3>دواخانه آنلاین</h3><p>دوا و تجهیزات طبی با درخواست مستقیم از فروشنده</p></div>
+<div class="card"><div class="ic">🎁</div><h3>دو مشورهٔ رایگان</h3><p>دو مشورهٔ اول برای هر کاربر رایگان است</p></div>
+<div class="card"><div class="ic">📎</div><h3>ارسال فایل</h3><p>عکس، صدا، ویدیو، Word و PDF در مشوره</p></div>
+</div></section>
+<section id="tips"><h2>💡 اطلاعیه‌های طبی</h2><div class="banner">
+<div class="ad ad1"><div class="big">❄️🧣</div><h3>پیشگیری در زمستان</h3><p>در هوای سرد لباس گرم بپوشید، دست‌ها را بشویید و اتاق را هر روز کمی تهویه کنید تا از سرماخوردگی و آنفلوآنزا دور بمانید.</p></div>
+<div class="ad ad2"><div class="big">💊⚠️</div><h3>هشدار دوا</h3><p>دوا را بدون مشورهٔ داکتر نخورید؛ تاریخ انقضا را ببینید و آنتی‌بیوتیک را خودسرانه شروع نکنید.</p></div>
+<div class="ad ad3"><div class="big">❤️🩺</div><h3>فشار خون و شکر</h3><p>فشار خون و شکر را منظم بررسی کنید؛ سردرد شدید، درد سینه یا تنگی نفس یعنی فوراً به مرکز صحی بروید.</p></div>
+<div class="ad ad1"><div class="big">👩‍👧🌱</div><h3>صحت مادر و طفل</h3><p>مادران باردار معاینات منظم داشته باشند و اطفال واکسین‌های خود را به‌وقت تکمیل کنند.</p></div>
+<div class="ad ad2"><div class="big">☀️💧</div><h3>گرمای تابستان</h3><p>آب زیاد بنوشید، در آفتاب شدید کار نکنید و اطفال و سالمندان را از گرما دور نگه دارید.</p></div>
+<div class="ad ad3"><div class="big">🎁💬</div><h3>دو مشورهٔ رایگان</h3><p>همین حالا حساب بسازید؛ دو مشورهٔ اول با داکتر زن یا مرد کاملاً رایگان است.</p></div>
+</div></section>
+<section><h2>چگونه کار می‌کند؟</h2><div class="steps">
+<div class="step"><b>۱</b><h3>حساب بسازید</h3><p>با شماره تلفن یا ایمیل، در چند لحظه</p></div>
+<div class="step"><b>۲</b><h3>داکتر آنلاین را انتخاب کنید</h3><p>داکتر زن یا مرد که آنلاین است</p></div>
+<div class="step"><b>۳</b><h3>مشکل را بفرستید</h3><p>متن، عکس نسخه یا نتیجهٔ معاینات</p></div>
+<div class="step"><b>۴</b><h3>جواب بگیرید</h3><p>رهنمایی داکتر را در برنامه ببینید</p></div>
+</div></section>
+<section id="signup"><div class="dl"><h2>حساب بسازید 🌱</h2>
+<p>قبلاً حساب دارید؟ وارد شوید. ندارید؟ همین‌جا راجستر کنید؛ حساب شما در برنامه هم ثبت می‌شود.</p>
+<div class="tabs"><button id="tabSignup" class="on" type="button">راجستر</button><button id="tabLogin" type="button">ورود</button></div>
+<form id="authForm">
+<input id="fName" placeholder="نام مکمل">
+<input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
+<input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password">
+<button class="btn" id="authBtn" type="submit">ساخت حساب</button>
+<button class="btn2" id="forgotBtn" type="button">رمز را فراموش کرده‌ام</button>
+<div id="authMsg"></div><button class="btn2" id="logoutBtn" type="button" style="display:none">خروج از حساب</button>
+</form></div></section>
+
+<section id="doctors"><h2>داکتران آنلاین 🟢</h2>
+<p class="msg" id="docCounts">در حال بررسی…</p><div class="list" id="docList"></div></section>
+
+<section id="consult"><div class="dl"><h2>مشوره‌دهی آنلاین</h2>
+<p>داکتر زن یا مرد را انتخاب کنید، نوع مشکل و خلاصه را بنویسید. دو مشورهٔ اول رایگان است؛ مشورهٔ سوم پولی است. در حالت اضطراری منتظر نمانید و فوراً به مرکز صحی مراجعه کنید.</p>
+<form id="consultForm" class="wide">
+<select id="cSection"><option value="women">👩‍⚕️ داکتر زن</option><option value="men">👨‍⚕️ داکتر مرد</option></select>
+<select id="cType"><option value="symptoms">علایم بیماری</option><option value="prescription">نسخه و دوا</option><option value="results">نتیجهٔ معاینات</option><option value="find_doctor">پیدا کردن داکتر</option></select>
+<textarea id="cMsg" rows="4" placeholder="مشکل یا پرسش خود را بنویسید…"></textarea>
+<input id="cPref" placeholder="نام داکتر مورد نظر (اختیاری)">
+<label class="chk"><input type="checkbox" id="cConsent"> می‌دانم این مشوره راهنمایی است، تشخیص قطعی و نسخه بدون معاینهٔ حضوری داده نمی‌شود و معلوماتم فقط برای داکتر پاسخ‌دهنده و مدیریت دیده می‌شود.</label>
+<button class="btn" type="submit">ارسال مشوره</button><div class="msg" id="consultMsg"></div></form>
+<h2 style="margin-top:30px">مشوره‌های من</h2><div class="list" id="myConsults"><p class="msg">برای دیدن مشوره‌ها وارد حساب شوید.</p></div>
+</div></section>
+
+<section id="pharmacy"><h2>دواخانه آنلاین 💊</h2><div class="list" id="pharmList"></div>
+<div class="dl"><h2>ثبت آگهی دوا / تجهیزات</h2>
+<p>هزینهٔ نشر آگهی <b>۳۰ افغانی</b> است؛ پس از ثبت، مشخصات پرداخت فرستاده می‌شود و پس از تأیید مدیریت آگهی برای همه نشر می‌شود.</p>
+<form id="pharmForm" class="wide">
+<input id="pTitle" placeholder="عنوان آگهی *"><select id="pCat"><option>دوا</option><option>تجهیزات طبی</option></select>
+<textarea id="pDesc" rows="3" placeholder="توضیحات و آدرس"></textarea>
+<input id="pPrice" placeholder="قیمت به افغانی"><input id="pProv" placeholder="ولایت">
+<input id="pPhone" placeholder="شمارهٔ واتساپ فروشنده *">
+<label class="chk"><input type="checkbox" id="pHome"> خدمات ارسال درب منزل داریم</label>
+<label class="chk"><input type="checkbox" id="pConsent"> قبول دارم هزینهٔ نشر ۳۰ افغانی است و شمارهٔ واتساپم در آگهی نشرشده برای خریداران دیده می‌شود.</label>
+<button class="btn" type="submit">ثبت آگهی</button><div class="msg" id="pharmMsg"></div></form></div></section>
+
+<section id="doctorApply"><div class="dl"><h2>درخواست همکاری داکتران</h2>
+<p>داکتر زن به بخش زنان و داکتر مرد به بخش مردان جواب می‌دهد. تأیید نهایی پس از بررسی اسناد با مدیریت است.</p>
+<form id="docAppForm" class="wide">
+<input id="dName" placeholder="نام مکمل *"><select id="dSection"><option value="women">زن</option><option value="men">مرد</option></select>
+<input id="dSpec" placeholder="تخصص *"><input id="dEdu" placeholder="تحصیلات"><input id="dExp" placeholder="سابقهٔ کاری">
+<input id="dWork" placeholder="محل کار"><input id="dCity" placeholder="شهر"><input id="dPhone" placeholder="شمارهٔ تماس *">
+<button class="btn" type="submit">ارسال درخواست</button><div class="msg" id="docAppMsg"></div></form></div></section>
+
+<section id="clinic"><h2>نیاز به داکتر برای معاینه‌خانه</h2><div class="list" id="clinicList"></div>
+<div class="dl"><h2>ثبت درخواست معاینه‌خانه</h2>
+<form id="clinicForm" class="wide">
+<input id="clName" placeholder="نام معاینه‌خانه / مرکز *"><input id="clSpec" placeholder="تخصص مورد نیاز">
+<input id="clProv" placeholder="ولایت"><textarea id="clDesc" rows="3" placeholder="توضیحات"></textarea>
+<input id="clPhone" placeholder="شمارهٔ تماس *">
+<label class="chk"><input type="checkbox" id="clConsent"> قبول دارم این درخواست و شمارهٔ تماس برای داکتران علاقه‌مند نشر شود.</label>
+<button class="btn" type="submit">ثبت درخواست</button><div class="msg" id="clinicMsg"></div></form></div></section>
+
+<section id="reviews"><h2>نظریات ⭐</h2><div class="list" id="reviewList"></div>
+<div class="dl"><h2>نظر شما</h2><form id="reviewForm" class="wide">
+<select id="rRating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
+<textarea id="rText" rows="3" placeholder="نظر خود را بنویسید…"></textarea>
+<button class="btn" type="submit">ثبت نظر</button><div class="msg" id="reviewMsg"></div></form></div></section>
+
+<section id="about"><h2>🩺 معلومات درباره برنامه</h2><div class="legal">
+<p><b>داکتر آنلاین — همراه همیشگی سلامتی شما</b></p>
+<h3>هدف ما چیست؟</h3><p>هدف ما ساده است: هر افغان، در هر ولایت، بدون رفتن به شفاخانه و بدون مصرف زیاد، از خانه‌اش با داکتر مشوره بگیرد.</p>
+<h3>حالا چه کار می‌کند؟</h3><p>✅ مشورهٔ آنلاین با داکتر زن و داکتر مرد<br>✅ بررسی نسخهٔ دوا و نتیجهٔ معاینات با عکس، صدا و فایل<br>✅ دو مشورهٔ اول کاملاً رایگان<br>✅ دواخانهٔ آنلاین؛ دوا و تجهیزات طبی با ارسال درب منزل<br>✅ داکتران می‌توانند درخواست همکاری بدهند و بعد از تأیید به مردم کمک کنند<br>✅ در همین وب‌سایت هم بدون نصب برنامه می‌توانید حساب بسازید و مشوره بگیرید</p>
+<h3>در آینده چه می‌کنیم؟</h3><p>🔜 تماس صوتی و تصویری مستقیم با داکتر<br>🔜 نوبت‌گیری آنلاین از داکتران و شفاخانه‌ها<br>🔜 پرداخت آنلاین برای مشوره‌های بعدی<br>🔜 پروندهٔ صحی هر مریض داخل برنامه<br>🔜 نسخهٔ آیفون و نشر در گوگل‌پلی</p>
+<div class="creator"><h3>👨‍💻 سازندهٔ برنامه</h3><p>سازندهٔ این برنامه، <b>انجینر عبدالوارث محبی</b> است؛ این برنامه را با عشق به مردم افغانستان و برای رفع مشکلات طبی هموطنان عزیز ما توسعه داده است تا هر افغان در هر ولایت، از خانه‌اش به داکتر دسترسی داشته باشد. برای حمایت از سازنده و رفع مشکلات، در واتساپ پیام بفرستید.</p><a class="wa" href="https://wa.me/93744649908?text=سلام،%20برای%20حمایت%20از%20داکتر%20آنلاین%20پیام%20می‌فرستم.">💬 حمایت و تماس در واتساپ: 0744649908</a></div>
+<p style="margin-top:16px">صحت بهتر، زندگی بهتر 🌱<br>📱 واتساپ: <a href="https://wa.me/93744649908">0744649908</a> — ✉️ ایمیل: <a href="mailto:Warisqan0@gmail.com">Warisqan0@gmail.com</a></p>
+</div></section>
+<section id="legal"><h2>شرایط، حریم خصوصی و امنیت</h2><div class="legal">
+<h3 id="terms">⚖️ شرایط و ضوابط</h3><h3>🆘 هشدار طبی و اضطراری</h3><p>داکتر آنلاین برای آگاهی و راهنمایی صحی است و جایگزین معاینهٔ حضوری نمی‌شود. داکتران راهنمایی می‌کنند؛ تشخیص قطعی و تجویز نسخه بدون معاینهٔ حضوری داده نمی‌شود. در علایم شدید یا اضطراری منتظر مشورهٔ آنلاین نمانید و فوراً به نزدیک‌ترین مرکز صحی مجهز مراجعه کنید.</p>
+<h3 id="privacy">🛡️ خط مشی حریم خصوصی</h3><p>معلومات مشوره، عکس نسخه و نتیجهٔ معاینات خصوصی است، در مخزن خصوصی نگهداری می‌شود و فقط برای داکتر پاسخ‌دهنده و مدیریت قابل دیدن است؛ بدون اجازهٔ شما نشر یا به شخص ثالث فروخته نمی‌شود. از فرستادن معلومات غیرضروری اشخاص دیگر خودداری کنید.</p>
+<h3>رضایت و حساب کاربری</h3><p>با ساخت حساب و ارسال مشوره، آگهی یا درخواست، به نگهداری معلومات لازم برای ارائهٔ همان خدمت رضایت می‌دهید. رمز عبور خود را با کسی شریک نکنید؛ در موبایل مشترک پس از کار از حساب خارج شوید. برای اصلاح یا حذف معلومات خود با ایمیل Warisqan0@gmail.com تماس بگیرید.</p>
+<h3>هزینه‌ها</h3><p>دو مشورهٔ اول رایگان و مشورهٔ سوم پولی است؛ مبلغ و روش پرداخت پیش از پرداخت به شما گفته می‌شود. هزینهٔ نشر آگهی دواخانه ۳۰ افغانی است و آگهی پس از پرداخت و تأیید مدیریت نشر می‌شود. هیچ پرداخت پنهانی وجود ندارد.</p>
+<h3>مسئولیت آگهی و درخواست‌ها</h3><p>فروشنده مسئول درستی آگهی، کیفیت دوا/تجهیزات و تحویل آن است؛ خریدار پیش از خرید از اصالت و تاریخ انقضای دوا مطمئن شود. درخواست همکاری داکتر پس از بررسی اسناد تأیید می‌شود و تا پیش از تأیید، کسی حق ندارد خود را داکتر تأییدشدهٔ این برنامه معرفی کند.</p>
+<h3>امنیت</h3><p>دسترسی به معلومات با قوانین سطح ردیف سرور (RLS) محدود است؛ هر کاربر فقط مشوره‌های خودش را می‌بیند. در وب‌سایت و برنامه فقط کلید عمومی (publishable) به کار می‌رود و کلید محرمانهٔ سرور در هیچ‌کدام نیست.</p>
+</div></section>
+<section id="deleteAccount"><div class="dl"><h2>🗑️ حذف حساب من</h2>
+<p>در برنامهٔ داکتر آنلاین، از بخش «حساب من» گزینهٔ «حذف حساب من» را بزنید؛ هشدار را بخوانید، کلمهٔ «حذف» را بنویسید و تأیید کنید. حساب و معلومات شما (مشوره‌ها، درخواست‌ها، آگهی‌ها و نظریات) برای همیشه حذف می‌شود و برگشت ندارد؛ برای بازگشت باید از اول حساب تازه بسازید. اگر به برنامه دسترسی ندارید، از واتساپ پشتیبانی درخواست حذف بدهید.</p>
+<a class="wa" href="https://wa.me/93744649908?text=سلام،%20می‌خواهم%20حسابم%20در%20داکتر%20آنلاین%20حذف%20شود.">💬 درخواست حذف در واتساپ</a></div></section>
+<section><div class="dl"><h2>برنامه را دانلود کنید</h2>
+<p>نسخهٔ اندروید داکتر آنلاین آمادهٔ نصب است؛ فایل مستقیم از همین وب‌سایت دانلود می‌شود.</p>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱</a>
+<div class="legal" style="text-align:right;margin-top:18px"><h3>🆕 تازه‌ترین بروزرسانی برنامه</h3>
+<p>نسخهٔ قابل دانلود فعلی: <b>۱.۳.۱</b> — نسخهٔ تازه‌تر ۱.۳.۹ آماده است و به‌محض ساخته‌شدن فایل نصب، همین‌جا قرار می‌گیرد.</p>
+<p>✅ مشوره‌دهی بهتر با داکتر زن و مرد و پاسخ داکتر آنلاین<br>✅ بخش داکتران تأییدشده و گروه انجمن داکتران<br>✅ نظریات، شرایط و ضوابط و خط مشی حریم خصوصی<br>✅ حذف حساب من با هشدار و تأیید<br>✅ چشم نمایش رمز و بازیابی رمز با ایمیل<br>✅ صفحهٔ خوش‌آمد تازه — By Waris Qani<br>✅ اصلاحات امنیتی و رفع خطای ارسال مشوره</p></div>
+<p style="color:var(--muted);margin-top:14px">نسخهٔ آیفون به‌زودی</p></div></section>
+<section><div class="sos"><b>🆘 حالت اضطراری:</b> در صورت علایم شدید، منتظر مشورهٔ آنلاین نمانید؛ فوراً به نزدیک‌ترین مرکز صحی مجهز مراجعه کنید.</div></section>
+<section style="text-align:center"><h2>تماس با ما</h2>
+<p>📱 واتساپ: <a href="https://wa.me/93744649908">0744649908</a><br>✉️ ایمیل: <a href="mailto:Warisqan0@gmail.com">Warisqan0@gmail.com</a></p></section>
+</div>
+<footer>داکتر آنلاین — صحت بهتر، زندگی بهتر 💙<br>By Waris Qani</footer>
+<script>
+// APK_URL: parent updates this link when a new APK is built.
+const APK_URL = "https://expo.dev/artifacts/eas/YeKGp0tp95en5nQMEzHtpZcsMmSuIS4zDMx2jbi8juY.apk"; // نسخهٔ ۱.۳.۱؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
+document.querySelectorAll('a[href="APK_URL_PLACEHOLDER"]').forEach(a=>a.href=APK_URL);
+</script>
+<script>
+const SUPABASE_URL="https://yasbmdxtdbafcblcagav.supabase.co";
+const SUPABASE_KEY="sb_publishable_KYrrXrLn3Y5H8B799YgrfA_e5rmzO5X";
+let mode="signup";
+const $=id=>document.getElementById(id);
+function setMode(m){mode=m;$("tabSignup").classList.toggle("on",m==="signup");$("tabLogin").classList.toggle("on",m==="login");$("fName").style.display=m==="signup"?"":"none";$("authBtn").textContent=m==="signup"?"ساخت حساب":"ورود";}
+$("tabSignup").onclick=()=>setMode("signup");$("tabLogin").onclick=()=>setMode("login");
+function normalizePhone(v){let d=String(v||"").replace(/[^0-9]/g,"");if(d.startsWith("0093"))d=d.slice(2);if(d.startsWith("0"))d="93"+d.slice(1);return d;}
+$("forgotBtn").onclick=async()=>{const msg=$("authMsg"),id=$("fId").value.trim();
+if(!id.includes("@")||id.toLowerCase().startsWith("phone.")){msg.textContent="برای بازیابی رمز، ایمیل حساب خود را در بخش شماره/ایمیل بنویسید و دوباره بزنید. اگر با شمارهٔ موبایل حساب ساخته‌اید، لینک به ایمیل نمی‌رود؛ از پشتیبانی کمک بگیرید: واتساپ 0744649908";return;}
+msg.textContent="لطفاً صبر کنید…";
+try{const r=await fetch(SUPABASE_URL+"/auth/v1/recover",{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:id.toLowerCase()})});
+msg.textContent=r.ok?"✅ لینک رمز تازه به ایمیل شما فرستاده شد. ایمیل را باز کنید و روی لینک بزنید؛ بخش اسپم را هم ببینید.":"لینک فرستاده نشد؛ ایمیل را درست بنویسید و دوباره کوشش کنید.";
+}catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
+$("authForm").onsubmit=async e=>{e.preventDefault();const msg=$("authMsg");msg.textContent="لطفاً صبر کنید…";
+const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim();
+const isEmail=id.includes("@");const phone=isEmail?"":normalizePhone(id);
+const email=isEmail?id.toLowerCase():"phone."+phone+"@doctor-online.app";
+if(!isEmail&&phone.length<10){msg.textContent="شمارهٔ موبایل درست را وارد کنید، مثلاً 0744649908";return;}
+if(pass.length<6){msg.textContent="رمز عبور حداقل ۶ حرف باشد.";return;}
+if(mode==="signup"&&!name){msg.textContent="نام مکمل خود را بنویسید.";return;}
+try{
+const url=SUPABASE_URL+(mode==="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password");
+const body=mode==="signup"?{email,password:pass,data:{full_name:name,phone}}:{email,password:pass};
+const r=await fetch(url,{method:"POST",headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
+const d=await r.json().catch(()=>({}));
+if(!r.ok){msg.textContent=/already|registered/i.test(d.msg||d.message||"")?"این حساب قبلاً ساخته شده است؛ وارد شوید.":/invalid/i.test(d.msg||d.message||d.error_description||"")?"شماره/ایمیل یا رمز درست نیست.":"خطا رخ داد؛ دوباره کوشش کنید.";return;}
+if(mode==="signup"&&d.id){try{await fetch(SUPABASE_URL+"/rest/v1/profiles",{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+(d.access_token||SUPABASE_KEY),"Content-Type":"application/json",Prefer:"resolution=ignore-duplicates"},body:JSON.stringify({id:d.id,full_name:name,phone:phone||null,role:"patient"})});}catch(_){}}
+const sess=d.access_token?d:(d.session||null);if(sess&&sess.access_token){sessionStorage.setItem("do_token",sess.access_token);sessionStorage.setItem("do_uid",(sess.user&&sess.user.id)||d.id||"");refreshAuth();}
+msg.textContent=mode==="signup"?"✅ حساب شما ساخته شد؛ حالا برنامه را دانلود و وارد شوید":"✅ خوش آمدید! حالا برنامه را دانلود و با همین حساب وارد شوید";
+}catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
+</script>
+
+<script>
+// --- Doctor Online web features: same Supabase server as the app ---
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const token=()=>sessionStorage.getItem("do_token"), uid=()=>sessionStorage.getItem("do_uid");
+async function api(path,opts={}){const r=await fetch(SUPABASE_URL+path,{...opts,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+(token()||SUPABASE_KEY),"Content-Type":"application/json",...(opts.headers||{})}});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&(d.message||d.msg))||"خطا");return d;}
+function needLogin(el){if(token())return true;el.textContent="اول در بخش حساب وارد شوید یا راجستر کنید.";document.getElementById("signup").scrollIntoView({behavior:"smooth"});return false;}
+function refreshAuth(){$("logoutBtn").style.display=token()?"":"none";loadMine();}
+$("logoutBtn").onclick=()=>{sessionStorage.removeItem("do_token");sessionStorage.removeItem("do_uid");$("authMsg").textContent="از حساب خارج شدید.";refreshAuth();};
+async function loadDoctors(){try{const d=await api("/rest/v1/doctors?select=*&is_active=eq.true&is_online=eq.true&is_sample=eq.false&order=created_at.desc");
+const w=d.filter(x=>x.section==="women").length,m=d.filter(x=>x.section==="men").length;
+$("docCounts").textContent="🟢 داکتر زن آنلاین: "+w+" | داکتر مرد آنلاین: "+m;
+$("docList").innerHTML=d.length?d.map(x=>`<div class="item"><b>🟢 ${esc(x.full_name)}</b><p>${esc(x.specialty||"")} ${x.city?"| "+esc(x.city):""} ${x.price_afn?"| "+esc(x.price_afn)+" افغانی":""}</p></div>`).join(""):'<p class="msg">فعلاً داکتری آنلاین نیست؛ مشورهٔ خود را بفرستید تا داکتر آنلاین پاسخ بدهد.</p>';
+}catch(_){$("docCounts").textContent="فهرست داکتران فعلاً بار نشد؛ دوباره کوشش کنید.";}}
+const typeFa={symptoms:"علایم بیماری",prescription:"نسخه و دوا",results:"نتیجهٔ معاینات",find_doctor:"پیدا کردن داکتر"};
+const statusFa={waiting:"⏳ در انتظار جواب داکتر",answered:"✅ جواب داده شد",closed:"بسته شد"};
+async function loadMine(){if(!token()){$("myConsults").innerHTML='<p class="msg">برای دیدن مشوره‌ها وارد حساب شوید.</p>';return;}
+try{const d=await api("/rest/v1/consultations?select=*,doctors(full_name)&patient_id=eq."+uid()+"&order=created_at.desc");
+$("myConsults").innerHTML=d.length?d.map(c=>`<div class="item"><b>${esc(typeFa[c.type]||c.type)} — ${esc(statusFa[c.status]||c.status)}</b><p>${esc(c.message)}</p>${c.doctors&&c.doctors.full_name?`<p>داکتر: ${esc(c.doctors.full_name)}</p>`:""}${c.doctor_reply?`<p>💬 جواب داکتر: ${esc(c.doctor_reply)}</p>`:""}</div>`).join(""):'<p class="msg">هنوز مشوره‌ای نفرستاده‌اید.</p>';
+}catch(_){$("myConsults").innerHTML='<p class="msg">مشوره‌ها بار نشد؛ دوباره وارد شوید.</p>';}}
+$("consultForm").onsubmit=async e=>{e.preventDefault();const m=$("consultMsg");if(!needLogin(m))return;
+if(!$("cMsg").value.trim()){m.textContent="مشکل یا پرسش خود را بنویسید.";return;}
+if(!$("cConsent").checked){m.textContent="لطفاً رضایت و هشدار طبی را تأیید کنید.";return;}
+m.textContent="در حال ارسال…";
+try{const mine=await api("/rest/v1/consultations?select=id&patient_id=eq."+uid());
+if(mine.length>=2){m.textContent="دو مشورهٔ رایگان تمام شد؛ مشورهٔ سوم پولی است. برای ادامه با واتساپ تماس بگیرید.";return;}
+const payload={patient_id:uid(),doctor_id:null,type:$("cType").value,message:($("cSection").value==="women"?"[بخش زنان] ":"[بخش مردان] ")+$("cMsg").value.trim(),status:"waiting",is_free:true,preferred_doctor_name:$("cPref").value.trim()||null};
+try{await api("/rest/v1/consultations",{method:"POST",body:JSON.stringify(payload)});}
+catch(err){if(/preferred_doctor_name|column/i.test(err.message)){delete payload.preferred_doctor_name;await api("/rest/v1/consultations",{method:"POST",body:JSON.stringify(payload)});}else throw err;}
+$("cMsg").value="";m.textContent="✅ مشوره فرستاده شد؛ داکتر آنلاین پاسخ می‌دهد.";loadMine();
+}catch(_){m.textContent="مشوره فرستاده نشد؛ دوباره کوشش کنید.";}};
+async function loadPharm(){try{const d=await api("/rest/v1/pharmacy_listings?select=*&status=eq.published&order=created_at.desc");
+$("pharmList").innerHTML=d.length?d.map(x=>`<div class="item"><b>${esc(x.title)}</b><p>${esc(x.category||"")} ${x.province?"| "+esc(x.province):""} ${x.price_afn?"| "+esc(x.price_afn)+" افغانی":""} ${x.home_delivery?"| 🚚 ارسال درب منزل":""}</p><p>${esc(x.description||"")}</p>${x.phone?`<a href="https://wa.me/${esc(String(x.phone).replace(/[^0-9]/g,"").replace(/^0/,"93"))}">💬 درخواست در واتساپ</a>`:""}</div>`).join(""):'<p class="msg">فعلاً آگهی نشرشده‌ای نیست.</p>';
+}catch(_){$("pharmList").innerHTML='<p class="msg">آگهی‌ها بار نشد.</p>';}}
+$("pharmForm").onsubmit=async e=>{e.preventDefault();const m=$("pharmMsg");if(!needLogin(m))return;
+if(!$("pTitle").value.trim()||!$("pPhone").value.trim()){m.textContent="عنوان و شمارهٔ واتساپ لازم است.";return;}
+if(!$("pConsent").checked){m.textContent="هزینهٔ نشر ۳۰ افغانی و نشر شماره را تأیید کنید.";return;}
+try{await api("/rest/v1/pharmacy_listings",{method:"POST",body:JSON.stringify({user_id:uid(),title:$("pTitle").value.trim(),category:$("pCat").value,description:$("pDesc").value.trim()||null,price_afn:$("pPrice").value?Number($("pPrice").value.replace(/[^0-9.]/g,""))||null:null,province:$("pProv").value.trim()||null,phone:$("pPhone").value.trim(),home_delivery:$("pHome").checked,status:"pending_payment"})});
+m.textContent="✅ آگهی ثبت شد؛ مشخصات پرداخت ۳۰ افغانی فرستاده می‌شود و پس از تأیید نشر می‌شود.";e.target.reset();
+}catch(_){m.textContent="آگهی ثبت نشد؛ دوباره کوشش کنید.";}};
+$("docAppForm").onsubmit=async e=>{e.preventDefault();const m=$("docAppMsg");if(!needLogin(m))return;
+if(!$("dName").value.trim()||!$("dSpec").value.trim()||!$("dPhone").value.trim()){m.textContent="نام، تخصص و شمارهٔ تماس لازم است.";return;}
+try{await api("/rest/v1/doctor_applications",{method:"POST",body:JSON.stringify({user_id:uid(),full_name:$("dName").value.trim(),section:$("dSection").value,specialty:$("dSpec").value.trim(),education:$("dEdu").value.trim()||null,experience:$("dExp").value.trim()||null,workplace:$("dWork").value.trim()||null,city:$("dCity").value.trim()||null,phone:$("dPhone").value.trim(),status:"pending"})});
+m.textContent="✅ درخواست فرستاده شد؛ مدیریت اسناد را بررسی می‌کند.";e.target.reset();
+}catch(_){m.textContent="درخواست فرستاده نشد؛ دوباره کوشش کنید.";}};
+async function loadClinic(){try{const d=await api("/rest/v1/clinic_requests?select=*&status=eq.open&order=created_at.desc");
+$("clinicList").innerHTML=d.length?d.map(x=>`<div class="item"><b>${esc(x.clinic_name||x.title||"معاینه‌خانه")}</b><p>${esc(x.specialty_needed||"")} ${x.province?"| "+esc(x.province):""}</p><p>${esc(x.description||"")}</p>${x.phone?`<a href="tel:${esc(x.phone)}">📞 ${esc(x.phone)}</a>`:""}</div>`).join(""):'<p class="msg">فعلاً درخواستی نیست.</p>';
+}catch(_){$("clinicList").innerHTML='<p class="msg">درخواست‌ها بار نشد.</p>';}}
+$("clinicForm").onsubmit=async e=>{e.preventDefault();const m=$("clinicMsg");if(!needLogin(m))return;
+if(!$("clName").value.trim()||!$("clPhone").value.trim()){m.textContent="نام مرکز و شمارهٔ تماس لازم است.";return;}
+if(!$("clConsent").checked){m.textContent="نشر درخواست و شماره را تأیید کنید.";return;}
+try{await api("/rest/v1/clinic_requests",{method:"POST",body:JSON.stringify({user_id:uid(),clinic_name:$("clName").value.trim(),specialty_needed:$("clSpec").value.trim()||null,province:$("clProv").value.trim()||null,description:$("clDesc").value.trim()||null,phone:$("clPhone").value.trim(),status:"open"})});
+m.textContent="✅ درخواست نشر شد.";e.target.reset();loadClinic();
+}catch(_){m.textContent="درخواست ثبت نشد؛ دوباره کوشش کنید.";}};
+async function loadReviews(){try{const d=await api("/rest/v1/reviews?select=*,doctors(full_name)&order=created_at.desc&limit=50");
+$("reviewList").innerHTML=d.length?d.map(x=>`<div class="item"><b>${"⭐".repeat(Math.min(5,Math.max(1,x.rating||5)))}</b><p>${esc(x.text||"")}</p>${x.doctors&&x.doctors.full_name?`<p>دربارهٔ ${esc(x.doctors.full_name)}</p>`:""}</div>`).join(""):'<p class="msg">هنوز نظری نیست؛ اولین نظر را شما بنویسید.</p>';
+}catch(_){$("reviewList").innerHTML='<p class="msg">نظریات فعلاً بار نشد.</p>';}}
+$("reviewForm").onsubmit=async e=>{e.preventDefault();const m=$("reviewMsg");if(!needLogin(m))return;
+if(!$("rText").value.trim()){m.textContent="نظر خود را بنویسید.";return;}
+try{await api("/rest/v1/reviews",{method:"POST",body:JSON.stringify({user_id:uid(),doctor_id:null,rating:Number($("rRating").value),text:$("rText").value.trim()})});
+m.textContent="✅ نظر شما ثبت شد؛ تشکر!";e.target.reset();loadReviews();
+}catch(_){m.textContent="نظر ثبت نشد؛ دوباره کوشش کنید.";}};
+loadDoctors();loadPharm();loadClinic();loadReviews();refreshAuth();
+</script>
+<script>
+const drawer=document.getElementById("drawer");
+document.getElementById("burger").onclick=()=>drawer.classList.add("open");
+document.getElementById("drawerClose").onclick=()=>drawer.classList.remove("open");
+document.getElementById("drawerShade").onclick=()=>drawer.classList.remove("open");
+drawer.querySelectorAll("a").forEach(a=>a.onclick=()=>drawer.classList.remove("open"));
+</script>
+</body>
+</html>
