@@ -86,6 +86,9 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 .bellBtn .badgeN{position:absolute;top:-6px;left:-6px;background:#ef4444;color:#fff;border-radius:999px;font-size:13px;padding:1px 8px;font-weight:bold}
 .notifItem{cursor:pointer}.notifItem:hover{border-color:var(--cyan)}
 @media(max-width:560px){.hero h1{font-size:40px}}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}.fchip{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;font-family:inherit;font-weight:bold}.fchip.on{background:var(--cyan);color:#06222b;border-color:var(--cyan)}
+.badge{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:bold;margin:4px}.b-wait{background:#3a2f14;color:#fbbf24}.b-ans{background:#123524;color:#34D399}.b-sec{background:#12303a;color:var(--cyan)}
+.reqCard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-right:4px solid var(--cyan);border-radius:20px;padding:20px;text-align:right;box-shadow:0 10px 30px #0006}.reqCard textarea{margin:10px 0;min-height:84px}.searchBox{max-width:560px;margin:12px auto;width:100%}
 </style>
 </head>
 <body>
@@ -108,7 +111,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <span class="badge">🟢 مشورهٔ آنلاین در سراسر افغانستان</span>
 <h1>داکتر آنلاین</h1>
 <p><b>همراه همیشگی سلامتی شما</b><br>مشوره آنلاین با داکتر، بررسی نسخه و نتیجهٔ معاینات، و دواخانه آنلاین — از خانهٔ خودتان، در هر ولایت افغانستان. دو مشورهٔ اول رایگان است.</p>
-<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۴</a><br>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۵</a><br>
 <button class="btn2" type="button" data-open="consult">💬 صحبت با داکتر</button><a class="btn2" href="https://wa.me/93744649908?text=سلام،%20از%20وب‌سایت%20داکتر%20آنلاین%20پیام%20می‌فرستم.">واتساپ ما</a>
 </div>
 <div class="wrap">
@@ -133,7 +136,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <button type="button" data-open="about">ℹ️ دربارهٔ برنامه <span>⌄</span></button>
 <button type="button" data-open="legal">⚖️ شرایط و ضوابط و حریم خصوصی <span>⌄</span></button>
 <button type="button" data-open="deleteAccount">🗑️ حذف حساب من <span>⌄</span></button>
-<button type="button" data-open="notifications">🔔 اطلاعیه‌ها <span>⌄</span></button><button type="button" data-open="doctorDash" id="doctorMenuBtn" style="display:none">👨‍⚕️ داشبورد داکتر <span>⌄</span></button><button type="button" data-open="adminPanel" id="adminMenuBtn" style="display:none">🔍 بخش بررسی مدیریت <span>⌄</span></button><button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۴ <span>⌄</span></button>
+<button type="button" data-open="notifications">🔔 اطلاعیه‌ها <span>⌄</span></button><button type="button" data-open="doctorDash" id="doctorMenuBtn" style="display:none">👨‍⚕️ داشبورد داکتر <span>⌄</span></button><button type="button" data-open="adminPanel" id="adminMenuBtn" style="display:none">🔍 بخش بررسی مدیریت <span>⌄</span></button><button type="button" data-open="download">⬇ دانلود برنامه — نسخهٔ ۱.۳.۱۵ <span>⌄</span></button>
 <button type="button" data-open="contact">📞 تماس با ما <span>⌄</span></button>
 </div></section>
 <section id="signup" class="panel"><div class="dl"><h2>حساب بسازید 🌱</h2>
@@ -141,11 +144,12 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <div class="tabs"><button id="tabSignup" class="on" type="button">راجستر</button><button id="tabLogin" type="button">ورود</button></div>
 <form id="authForm">
 <input id="fName" placeholder="نام *"><input id="fLast" placeholder="تخلص *"><input id="fAge" type="number" min="1" max="120" placeholder="سن *"><select id="fGender"><option value="">جنسیت *</option><option value="female">زن</option><option value="male">مرد</option></select>
-<input id="fUser" placeholder="@آیدی انگلیسی (مثلاً @ahmad_12)" autocapitalize="none"><input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
+<input id="fId" placeholder="شمارهٔ موبایل یا ایمیل" autocomplete="username">
 <div class="passWrap"><input id="fPass" type="password" placeholder="رمز عبور (حداقل ۶ حرف)" autocomplete="current-password"><button id="eyeBtn" type="button" aria-label="نمایش رمز">👁️</button></div>
 <button class="btn" id="authBtn" type="submit">ساخت حساب</button>
 <button class="btn2" id="forgotBtn" type="button">رمز را فراموش کرده‌ام</button>
-<div id="authMsg"></div><div id="otpBox" style="display:none"><p>📧 کد امنیتی ۶ رقمی به ایمیل شما فرستاده شد؛ کد را اینجا بنویسید تا صفحه باز شود. اگر به‌جای کد لینک آمد، روی لینک ایمیل بزنید و بعد وارد شوید؛ اسپم را هم ببینید.</p><input id="otpCode" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی"><button class="btn" id="otpBtn" type="button">تأیید کد و ورود</button></div><button class="btn2" id="logoutBtn" type="button" style="display:none">خروج از حساب</button>
+<div id="authMsg"></div><div id="otpBox" style="display:none"><p>📧 کد امنیتی ۶ رقمی به ایمیل شما فرستاده شد؛ کد را اینجا بنویسید تا صفحه باز شود. اگر به‌جای کد لینک آمد، روی لینک ایمیل بزنید و بعد وارد شوید؛ اسپم را هم ببینید.</p><input id="otpCode" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی"><button class="btn" id="otpBtn" type="button">تأیید کد و ورود</button></div><div id="myProfile" style="display:none"><p id="myName" style="font-weight:bold;font-size:20px"></p><p id="myUsername" style="color:var(--cyan);font-weight:bold"></p><p style="color:var(--muted)">@آیدی شما مثل تلگرام زیر نام‌تان دیده می‌شود؛ داکتران با همین آیدی شما را به گروه اضافه می‌کنند. اگر خواستید تغییرش دهید:</p><input id="editUser" placeholder="@آیدی انگلیسی (مثلاً @ahmad_12)" autocapitalize="none"><button class="btn2" id="saveUserBtn" type="button">ذخیرهٔ آیدی</button><div class="msg" id="userMsg"></div></div>
+<button class="btn2" id="logoutBtn" type="button" style="display:none">خروج از حساب</button>
 </form></div></section>
 
 <section id="doctors" class="panel"><h2>داکتران آنلاین 🟢</h2>
@@ -218,18 +222,18 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <p>در برنامهٔ داکتر آنلاین، از بخش «حساب من» گزینهٔ «حذف حساب من» را بزنید؛ هشدار را بخوانید، کلمهٔ «حذف» را بنویسید و تأیید کنید. حساب و معلومات شما (مشوره‌ها، درخواست‌ها، آگهی‌ها و نظریات) برای همیشه حذف می‌شود و برگشت ندارد؛ برای بازگشت باید از اول حساب تازه بسازید. اگر به برنامه دسترسی ندارید، از واتساپ پشتیبانی درخواست حذف بدهید.</p>
 <a class="wa" href="https://wa.me/93744649908?text=سلام،%20می‌خواهم%20حسابم%20در%20داکتر%20آنلاین%20حذف%20شود.">💬 درخواست حذف در واتساپ</a></div></section>
 <section id="notifications" class="panel"><h2>🔔 اطلاعیه‌ها</h2><div class="list" id="notifList"><p class="msg">اطلاعیه‌ای نیست.</p></div></section>
-<section id="doctorDash" class="panel"><div class="dl"><h2>👨‍⚕️ داشبورد داکتر</h2><p>داکتر فقط مشکلات بیماران و نظریات مردم را می‌بیند و به مشوره، معاینات و نسخه پاسخ می‌دهد؛ دیگر صلاحیت‌ها نزد مدیر است. همهٔ مشوره‌ها (زنانه، مردانه و یافتن داکتر) اینجا دیده می‌شود؛ هر داکتری که حل می‌تواند پاسخ بدهد. مشکل زنانه را بهتر است داکتر زن و مردانه را داکتر مرد پاسخ دهد.</p><div class="list" id="poolList"></div></div></section>
+<section id="doctorDash" class="panel"><div class="dl"><h2>👨‍⚕️ داشبورد داکتر</h2><p>داکتر فقط مشکلات بیماران و نظریات مردم را می‌بیند و به مشوره، معاینات و نسخه پاسخ می‌دهد؛ دیگر صلاحیت‌ها نزد مدیر است. همهٔ مشوره‌ها (زنانه، مردانه و یافتن داکتر) اینجا دیده می‌شود؛ هر داکتری که حل می‌تواند پاسخ بدهد. مشکل زنانه را بهتر است داکتر زن و مردانه را داکتر مرد پاسخ دهد.</p><input class="searchBox" id="dashSearch" placeholder="🔍 جستجو در پیام‌های بیماران…" oninput="renderPool()"><div class="fchips" id="dashChips"></div><div class="list" id="poolList"></div></div></section>
 <section id="adminPanel" class="panel"><div class="dl"><h2>🔍 بخش بررسی — مدیریت</h2>
-<p id="adminCounts">در حال شمارش…</p>
+<p id="adminCounts">در حال شمارش…</p><h3 style="color:var(--cyan);margin:18px 0 8px">💬 درخواست‌ها و مشوره‌ها</h3><input class="searchBox" id="adminSearch" placeholder="🔍 جستجو در مشوره‌ها…" oninput="renderAdminConsults()"><div class="fchips" id="adminChips"></div><div class="list" id="adminConsults"></div>
 <h3 style="color:var(--cyan);margin:18px 0 8px">📢 نشر اطلاعیه برای همهٔ کاربران</h3>
 <h3 style="color:var(--cyan);margin:18px 0 8px">💳 فیس مشوره و شمارهٔ پرداخت</h3><form id="feeForm" class="wide"><input id="feeAmt" type="number" placeholder="فیس مشوره بعد از مشورهٔ سوم (افغانی)"><input id="feeNum" placeholder="شمارهٔ مخصوص جمع‌آوری پول"><button class="btn" type="submit">ذخیرهٔ فیس و شماره</button><div class="msg" id="feeMsg"></div></form>
 <form id="annForm" class="wide"><input id="annTitle" placeholder="عنوان اطلاعیه *"><textarea id="annText" rows="3" placeholder="متن پیام برای همهٔ کاربران *"></textarea>
 <button class="btn" type="submit">نشر اطلاعیه</button><div class="msg" id="annMsg"></div></form></div></section>
 <section id="download" class="panel"><div class="dl"><h2>برنامه را دانلود کنید</h2>
 <p>نسخهٔ اندروید داکتر آنلاین آمادهٔ نصب است؛ فایل مستقیم از همین وب‌سایت دانلود می‌شود.</p>
-<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۴</a>
+<a class="btn" href="APK_URL_PLACEHOLDER">⬇ دانلود و نصب برنامه — نسخهٔ ۱.۳.۱۵</a>
 <div class="legal" style="text-align:right;margin-top:18px"><h3>🆕 تازه‌ترین بروزرسانی برنامه</h3>
-<p>نسخهٔ قابل دانلود فعلی: <b>۱.۳.۱۴</b> — همین نسخه از دکمهٔ بالا دانلود و نصب می‌شود.</p>
+<p>نسخهٔ قابل دانلود فعلی: <b>۱.۳.۱۵</b> — همین نسخه از دکمهٔ بالا دانلود و نصب می‌شود.</p>
 <p>✅ مشوره‌دهی بهتر با داکتر زن و مرد و پاسخ داکتر آنلاین<br>✅ بخش داکتران تأییدشده و گروه انجمن داکتران<br>✅ نظریات، شرایط و ضوابط و خط مشی حریم خصوصی<br>✅ حذف حساب من با هشدار و تأیید<br>✅ چشم نمایش رمز و بازیابی رمز با ایمیل<br>✅ صفحهٔ خوش‌آمد تازه — By Waris Qani<br>✅ اصلاحات امنیتی و رفع خطای ارسال مشوره<br>✅ بخش بررسی مدیریت برای درخواست‌ها و افراد<br>✅ فراموشی رمز امن و آسان با صفحهٔ رمز تازه<br>✅ وب‌سایت و برنامه با یک حساب و یک سرور</p></div>
 <p style="color:var(--muted);margin-top:14px">نسخهٔ آیفون به‌زودی</p></div></section>
 <section><div class="sos"><b>🆘 حالت اضطراری:</b> در صورت علایم شدید، منتظر مشورهٔ آنلاین نمانید؛ فوراً به نزدیک‌ترین مرکز صحی مجهز مراجعه کنید.</div></section>
@@ -239,7 +243,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#0e3a47 0,transparent 60%
 <footer>داکتر آنلاین — صحت بهتر، زندگی بهتر 💙<br>By Waris Qani</footer>
 <script>
 // APK_URL: parent updates this link when a new APK is built.
-const APK_URL = "https://muse.ai/files/1487997027723134/4571412839798367/j8zsxa7eyvj87r7py43funj1/doctor-online-v1.3.14.apk"; // نسخهٔ ۱.۳.۱۴؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
+const APK_URL = "https://muse.ai/files/1487997027723134/4571412839798367/j8zsxa7eyvj87r7py43funj1/doctor-online-v1.3.14.apk"; // نسخهٔ ۱.۳.۱۵؛ با هر نسخهٔ تازه این لینک عوض می‌شود.
 document.querySelectorAll('a[href="APK_URL_PLACEHOLDER"]').forEach(a=>a.href=APK_URL);
 </script>
 <script>
@@ -266,12 +270,12 @@ try{const r=await fetch(SUPABASE_URL+"/auth/v1/recover",{method:"POST",headers:{
 msg.textContent=r.ok?"✅ لینک رمز تازه به ایمیل شما فرستاده شد. ایمیل را باز کنید و روی لینک بزنید؛ بخش اسپم را هم ببینید.":"لینک فرستاده نشد؛ ایمیل را درست بنویسید و دوباره کوشش کنید.";
 }catch(_){msg.textContent="انترنت را بررسی کنید و دوباره کوشش کنید.";}};
 $("authForm").onsubmit=async e=>{e.preventDefault();const msg=$("authMsg");msg.textContent="لطفاً صبر کنید…";
-const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim(),last=$("fLast").value.trim(),age=$("fAge").value,gender=$("fGender").value,uname=$("fUser").value.trim().replace(/^@/,"").toLowerCase();
+const id=$("fId").value.trim(),pass=$("fPass").value,name=$("fName").value.trim(),last=$("fLast").value.trim(),age=$("fAge").value,gender=$("fGender").value;
 const isEmail=id.includes("@");const phone=isEmail?"":normalizePhone(id);
 const email=isEmail?id.toLowerCase():"phone."+phone+"@doctor-online.app";
 if(!isEmail&&phone.length<10){msg.textContent="شمارهٔ موبایل درست را وارد کنید، مثلاً 0744649908";return;}
 if(pass.length<6){msg.textContent="رمز عبور حداقل ۶ حرف باشد.";return;}
-if(mode==="signup"&&uname&&!/^[a-z0-9_]{3,20}$/.test(uname)){msg.textContent="آیدی باید انگلیسی باشد: حروف کوچک، عدد و _ (۳ تا ۲۰ حرف).";return;}
+const uname=mode==="signup"?(()=>{let b=email.split("@")[0].toLowerCase().replace(/[^a-z0-9_]/g,"");if(b.startsWith("phone"))b="user"+b.replace(/\D/g,"").slice(-6);if(b.length<3)b="user";return (b.slice(0,14)+"_"+Math.floor(1000+Math.random()*9000)).slice(0,20)})():"";
 if(mode==="signup"&&(!name||!last||!age||!gender)){msg.textContent="نام، تخلص، سن و جنسیت را کامل بنویسید.";return;}
 try{
 const url=SUPABASE_URL+(mode==="signup"?"/auth/v1/signup":"/auth/v1/token?grant_type=password");
@@ -392,6 +396,7 @@ async function loadAdmin(){const btn=document.getElementById("adminMenuBtn");if(
 btn.style.display="";
 try{const d=await api("/rest/v1/profiles?select=gender,role");
 const f=d.filter(x=>x.gender==="female").length,m=d.filter(x=>x.gender==="male").length;
+try{adminAll=await api("/rest/v1/consultations?select=*&order=created_at.desc&limit=50");renderAdminConsults();}catch(_){}
 document.getElementById("adminCounts").innerHTML=`👥 کاربران: <b>${d.length}</b> | 👩 زن: <b>${f}</b> | 👨 مرد: <b>${m}</b>`;
 }catch(_){document.getElementById("adminCounts").textContent="شمارش کاربران فعلاً ممکن نشد؛ نقش مدیریت سرور را بررسی کنید.";}}
 document.getElementById("annForm").onsubmit=async e=>{e.preventDefault();const m=document.getElementById("annMsg");
@@ -407,12 +412,24 @@ if(ACTION_PANELS.includes(b.dataset.open)&&!token()){pendingPanel=b.dataset.open
 document.getElementById("authMsg").textContent="⚠️ اول حساب بسازید یا وارد شوید؛ بعد از تأیید مستقیم به همان بخش می‌روید.";return;}
 if(orig)orig();};});
 const _refresh=refreshAuth;refreshAuth=function(){_refresh();loadNotifs();loadAdmin();};
+
+// modern requests filters
+const FILTERS=[["all","همه"],["waiting","⏳ در انتظار"],["answered","✅ جواب داده‌شده"],["women","👩 زنانه"],["men","👨 مردانه"],["find_doctor","🔍 یافتن داکتر"]];
+let poolAll=[],adminAll=[],dashF="all",adminF="all";
+const secOf=c=>String(c.message||"").startsWith("[بخش زنانه]")?"women":String(c.message||"").startsWith("[بخش مردانه]")?"men":"";
+const matchC=(c,f,q)=>{if(f==="waiting"||f==="answered"){if(c.status!==f)return false}else if(f==="women"||f==="men"){if(secOf(c)!==f)return false}else if(f==="find_doctor"&&c.type!=="find_doctor")return false;q=(q||"").trim().toLowerCase();return !q||String(c.message||"").toLowerCase().includes(q)||String(c.doctor_reply||"").toLowerCase().includes(q)};
+const badges=c=>`<span class="badge ${c.status==="waiting"?"b-wait":"b-ans"}">${c.status==="waiting"?"⏳ در انتظار":c.status==="answered"?"✅ جواب داده شد":"🔒 بسته"}</span>${secOf(c)?`<span class="badge b-sec">${secOf(c)==="women"?"👩 زنانه":"👨 مردانه"}</span>`:""}${c.type==="find_doctor"?'<span class="badge b-sec">🔍 یافتن داکتر</span>':""}`;
+function chips(el,all,cur,setter){document.getElementById(el).innerHTML=FILTERS.map(([v,l])=>`<button type="button" class="fchip ${cur===v?"on":""}" onclick="${setter}('${v}')">${l} (${all.filter(c=>matchC(c,v,"")).length})</button>`).join("")}
+window.setDashF=v=>{dashF=v;renderPool()};window.setAdminF=v=>{adminF=v;renderAdminConsults()};
+window.renderPool=()=>{chips("dashChips",poolAll,dashF,"setDashF");const q=document.getElementById("dashSearch").value;const pool=poolAll.filter(c=>matchC(c,dashF,q));
+document.getElementById("poolList").innerHTML=pool.length?pool.map(c=>`<div class="reqCard"><b>${esc(typeFa[c.type]||c.type)}</b><div>${badges(c)}</div><p>${esc(c.message)}</p>${c.doctor_reply?`<p>✅ جواب: ${esc(c.doctor_reply)}</p>`:`<textarea id="rep-${c.id}" rows="3" placeholder="✍️ جواب روشن و ساده برای بیمار بنویسید…"></textarea><button class="btn" onclick="claimReply('${c.id}')">✋ پاسخ می‌دهم و می‌فرستم</button>`}</div>`).join(""):'<p class="msg">در این فیلتر مشوره‌ای نیست.</p>'};
+window.renderAdminConsults=()=>{chips("adminChips",adminAll,adminF,"setAdminF");const q=document.getElementById("adminSearch").value;const list=adminAll.filter(c=>matchC(c,adminF,q));
+document.getElementById("adminConsults").innerHTML=list.length?list.map(c=>`<div class="reqCard"><b>${esc(typeFa[c.type]||c.type)}</b><div>${badges(c)}</div><p>${esc(c.message)}</p>${c.doctor_reply?`<p>✅ جواب داکتر: ${esc(c.doctor_reply)}</p>`:""}</div>`).join(""):'<p class="msg">در این فیلتر مشوره‌ای نیست.</p>'};
 async function loadDoctorDash(){const btn=document.getElementById("doctorMenuBtn");if(!token()){btn.style.display="none";return;}
 try{const me=await api("/rest/v1/profiles?select=role&id=eq."+uid());const role=me&&me[0]&&me[0].role;
 if(role!=="doctor"&&!(await isAdminWeb())){btn.style.display="none";return;}btn.style.display="";
-const d=await api("/rest/v1/consultations?select=*&status=eq.waiting&order=created_at.desc&limit=50");
-const pool=d.filter(c=>!c.claimed_by||c.claimed_by===uid());
-document.getElementById("poolList").innerHTML=pool.length?pool.map(c=>`<div class="item"><b>${esc(typeFa[c.type]||c.type)}</b><p>${esc(c.message)}</p><textarea id="rep-${c.id}" rows="2" placeholder="جواب شما…"></textarea><button class="btn" onclick="claimReply('${c.id}')">✋ پاسخ می‌دهم و می‌فرستم</button></div>`).join(""):'<p class="msg">مشورهٔ در انتظاری نیست.</p>';
+const d=await api("/rest/v1/consultations?select=*&order=created_at.desc&limit=50");
+poolAll=d.filter(c=>!c.claimed_by||c.claimed_by===uid());renderPool();
 }catch(_){btn.style.display="none";}}
 window.claimReply=async id=>{const t=document.getElementById("rep-"+id).value.trim();if(!t){alert("جواب را بنویسید.");return;}
 try{const r=await api("/rest/v1/consultations?id=eq."+id+"&claimed_by=is.null",{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({claimed_by:uid(),doctor_reply:t,status:"answered",answered_at:new Date().toISOString()})});
@@ -422,6 +439,15 @@ if(!(await isAdminWeb())){m.textContent="فقط مدیریت می‌تواند �
 try{await api("/rest/v1/app_config?id=eq.1",{method:"PATCH",body:JSON.stringify({consult_fee_afn:document.getElementById("feeAmt").value?Number(document.getElementById("feeAmt").value):null,payment_number:document.getElementById("feeNum").value.trim()||null})});
 m.textContent="✅ فیس و شمارهٔ پرداخت ذخیره شد.";}catch(_){m.textContent="ذخیره نشد؛ ستون‌های فیس در سرور هنوز ساخته نشده‌اند.";}};
 const _r2=refreshAuth;refreshAuth=function(){_r2();loadDoctorDash();};
+
+async function loadMyProfile(){const box=document.getElementById("myProfile");if(!token()){box.style.display="none";return;}
+try{const d=await api("/rest/v1/profiles?select=full_name,last_name,username&id=eq."+uid());const me=d&&d[0];if(!me){box.style.display="none";return;}
+box.style.display="grid";box.style.gap="10px";document.getElementById("myName").textContent=((me.full_name||"")+" "+(me.last_name||"")).trim();
+document.getElementById("myUsername").textContent=me.username?"@"+me.username:"";document.getElementById("editUser").value=me.username?"@"+me.username:"";}catch(_){box.style.display="none";}}
+document.getElementById("saveUserBtn").onclick=async()=>{const m=document.getElementById("userMsg");const un=document.getElementById("editUser").value.trim().replace(/^@/,"").toLowerCase();
+if(!/^[a-z0-9_]{3,20}$/.test(un)){m.textContent="آیدی باید انگلیسی باشد: حروف کوچک، عدد و _ (۳ تا ۲۰ حرف).";return;}
+try{await api("/rest/v1/profiles?id=eq."+uid(),{method:"PATCH",body:JSON.stringify({username:un})});m.textContent="✅ آیدی ذخیره شد: @"+un;loadMyProfile();}catch(_){m.textContent="این آیدی قبلاً گرفته شده؛ آیدی دیگری انتخاب کنید.";}};
+const _r3=refreshAuth;refreshAuth=function(){_r3();loadMyProfile();};loadMyProfile();
 loadNotifs();loadAdmin();loadDoctorDash();
 </script>
 </body>
